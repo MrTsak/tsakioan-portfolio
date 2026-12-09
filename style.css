@@ -135,7 +135,7 @@ nav a {
   margin: 0 0 28px;
 }
 .eyebrow span {
-  color: #657375;
+  color: var(--muted);
   margin: 0 10px;
 }
 h1,
