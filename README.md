@@ -1,69 +1,173 @@
-# Tsakioan portfolio
+# tsakioan.com
 
-Personal portfolio for Ioannis Tsakalidis. Plain HTML and CSS; no build step, paid service, database, or API keys are required. Fonts (DM Sans and Manrope, SIL Open Font License) are self-hosted in `fonts/`, so pages make no third-party requests.
+Source of [tsakioan.com](https://tsakioan.com), the personal website of Ioannis Tsakalidis, a computer and network technician based in Larissa, Greece, who is studying Artificial Intelligence. The site is available in English and Greek.
 
-## Edit
+It is a static site served by GitHub Pages: plain HTML, CSS and JavaScript, with no framework, database, API keys or paid services. Fonts (DM Sans and Manrope) are self-hosted, so pages make no third-party requests. The only tooling is a small Node.js script that generates the Greek pages, and browser tests that run in GitHub Actions.
 
-- `index.html`: introduction, background, experience and contact link (English).
-- `translations.js`: Greek text for the homepage and page titles; see *Greek pages* below.
-- `style.css`: layout, colors and responsive styles.
-- `favicon.svg`: browser icon.
+## What's on the site
 
-The professional background is based on the owner's LinkedIn profile. There are no fabricated projects, clients, testimonials, or performance metrics. Add project case studies when the owner provides material suitable for publication.
+| Page | English | Greek | What it is |
+| --- | --- | --- | --- |
+| Homepage | [`/`](https://tsakioan.com/) | [`/el/`](https://tsakioan.com/el/) | Background, experience, useful tools and contact details, with an interactive circuit board and CV downloads. |
+| IP & subnet calculator | [`/network.html`](https://tsakioan.com/network.html) | [`/el/network.html`](https://tsakioan.com/el/network.html) | Calculates network details and checks whether two addresses share a subnet, entirely in the browser. |
+| Printer test sheet | [`/print-test.html`](https://tsakioan.com/print-test.html) | [`/el/print-test.html`](https://tsakioan.com/el/print-test.html) | A printable page, with PDF versions, for a quick visual check of a printer. |
+| Diabetes Data Analysis | [`/projects/diabetes/`](https://tsakioan.com/projects/diabetes/) | [`/projects/diabetes/el/`](https://tsakioan.com/projects/diabetes/el/) | A data analysis and machine learning project, published from its own repository (see below). |
+| Privacy policy | [`/privacy.html`](https://tsakioan.com/privacy.html) | [`/el/privacy.html`](https://tsakioan.com/el/privacy.html) | How the site handles personal information. |
+
+The professional background is based on the owner's LinkedIn profile. The site contains no fabricated projects, clients, testimonials or performance metrics.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `index.html`, `style.css`, `board.js` | Homepage, shared styles, and the interactive circuit board. |
+| `language.js` | Remembers the visitor's language and translates the board captions on the Greek homepage. |
+| `translations.js` | Greek text for the homepage, and the titles and link-preview text of the generated pages. |
+| `network.html`, `network.js`, `network-core.js`, `network-strings.js` | IP & subnet calculator: page, interface, calculations, and English/Greek strings. |
+| `print-test.html`, `printer-test-*.pdf` | Printer test sheet and its PDF versions. |
+| `privacy.html`, `404.html` | Privacy policy and the page-not-found page. |
+| `el/` | Greek pages. All are generated except `el/privacy.html`; see [Greek pages](#greek-pages). |
+| `projects/diabetes/` | Published copy of the Diabetes Data Analysis project; see [Diabetes Data Analysis project](#diabetes-data-analysis-project). |
+| `cv-en.pdf`, `cv-el.pdf` | CV downloads. |
+| `fonts/` | Self-hosted DM Sans and Manrope fonts with their licences. |
+| `og-image.png`, `og-image-el.png`, `favicon.svg` | Link-preview images (1200×630) and browser icon. |
+| `sitemap.xml`, `robots.txt`, `CNAME`, `.nojekyll` | Search engine and GitHub Pages configuration. |
+| `tools/build-greek.mjs` | Generates the Greek pages. |
+| `tests/`, `.github/workflows/` | Browser tests and GitHub Actions checks. |
+
+## Preview locally
+
+Run `python -m http.server 8766` in this directory and open http://localhost:8766.
 
 ## Greek pages
 
-The Greek pages live in `el/` (https://tsakioan.com/el/). They are **generated** from the English pages, so do not edit them by hand:
+The Greek pages live in `el/`. Most are **generated** from the English pages by `tools/build-greek.mjs`, so do not edit them by hand:
 
 | English page | Greek text comes from | Greek page |
 | --- | --- | --- |
-| `index.html` | `translations.js` (key = English text, with line breaks and repeated spaces collapsed) | `el/index.html` |
+| `index.html` | `translations.js` | `el/index.html` |
 | `network.html` | `network-strings.js` (each key is `[English, Greek]`; elements use `data-t="key"`) | `el/network.html` |
 | `print-test.html` | the `data-en` / `data-el` attributes on each element | `el/print-test.html` |
 
-Page titles, descriptions and link-preview text for all three pages are in `translations.js`.
+`translations.js` maps English text to Greek. Each key is the exact English text of one element (a text node, `aria-label` or metadata value), with line breaks and repeated spaces collapsed; parts of longer text are not translated. It holds:
+
+- the homepage's text and `aria-label`s;
+- the title, description and link-preview text of all three generated pages;
+- the circuit board captions that `board.js` writes while the page is open. The Greek homepage loads `translations.js` for these, and `language.js` looks them up. The board's simulation text and component links are kept in `board.js` itself, in both languages.
+
+An empty Greek value removes that text from the Greek page on purpose. When English text is removed from the site, remove its entry too, so the file only holds text that is still in use.
+
+The build also sets the Greek page's language, canonical URL, `hreflang` and `og:locale` values and Greek link-preview image (`og-image-el.png`), rewrites the structured data in Greek, removes the English page's language redirect, and points the homepage's CV and project links to their Greek versions.
 
 `el/privacy.html` is the exception: the Greek privacy policy is a translation **maintained by hand**. When you change `privacy.html`, update `el/privacy.html` to match and give both the same *Last updated* date; the build and the GitHub check fail if the dates differ.
 
-1. Edit the English page and its Greek text (for the privacy policy, both pages).
-2. Run `node tools/build-greek.mjs` (Node.js 18 or newer). It rewrites the `el/` pages and lists homepage text it left in English; brand names and board labels are expected in that list. It stops with an error if English text in `network.html` or `print-test.html` no longer matches its source.
-3. Commit everything. A GitHub check runs `node tools/build-greek.mjs --check` and fails if an `el/` page is out of date.
+To change a page:
 
-Each page and its Greek version carry `hreflang` links to each other, and `sitemap.xml` lists them for search engines. The language button links between the two versions. Each page remembers its language in the browser, so visitors who last viewed Greek are sent to the Greek version when they open an English URL (for example from the privacy page), and old `?lang=el` links still open the Greek page. `og-image-el.png` is the Greek link-preview image.
+1. Edit the English page and its Greek text (for the privacy policy, both pages).
+2. Run `node tools/build-greek.mjs` (Node.js 18 or newer, no packages needed). It rewrites the generated `el/` pages and lists homepage text it left in English; brand names, board labels and contact details are expected in that list. It stops with an error if a title or description has no Greek entry, or if text in `network.html` or `print-test.html` no longer matches its source.
+3. Commit the English page, the Greek text and the rebuilt `el/` pages together. The *Greek pages up to date* check runs `node tools/build-greek.mjs --check` and fails if a generated page is out of date.
+
+Each page and its Greek version link to each other with `hreflang`, and `sitemap.xml` lists both. The language button switches between them and keeps the current section. The site remembers the last language viewed, so a visitor who last viewed Greek is sent to the Greek version of an English URL; old `?lang=el` links still open the Greek page.
+
+## Tests and checks
+
+Two GitHub Actions workflows run on every push and pull request:
+
+| Workflow | File | What it checks |
+| --- | --- | --- |
+| Greek pages up to date | `.github/workflows/greek-page.yml` | Runs `node tools/build-greek.mjs --check` on Node.js 24: the generated Greek pages match their sources, and both privacy policies have the same date. |
+| Browser tests | `.github/workflows/browser-tests.yml` | Installs Playwright 1.63.0 and Chromium, then runs the tests in `tests/` with `REQUIRE_BROWSER=1`. |
+
+The browser tests serve the site from a local web server and drive Chromium:
+
+- `tests/board-links.test.mjs` (English and Greek): each circuit board component shows only its own link (printer test sheet, calculator or Diabetes project), including after the simulations run. No other board link can be seen, focused or reached by screen readers, and each link's target file exists.
+- `tests/calculator-language.test.mjs`: switching language keeps the calculator's entered values and result, stale or misdirected hand-overs are ignored, and the calculator still works when `sessionStorage` is unavailable.
+
+To run them locally, with Playwright installed where Node.js can find it:
+
+```bash
+REQUIRE_BROWSER=1 node --test tests/*.test.mjs
+```
+
+Without Playwright, the tests are skipped unless `REQUIRE_BROWSER=1` is set, in which case they fail. Set `PLAYWRIGHT_PATH` to use a Playwright installation outside the usual module path.
+
+GitHub Pages publishes the `main` branch with its own *pages build and deployment* workflow, which is managed by GitHub rather than this repository.
+
+## Diabetes Data Analysis project
+
+`projects/diabetes/` is the published web version of the Diabetes Data Analysis project. Its source, analysis code and tests live in [MrTsak/AI-Data-Analytics](https://github.com/MrTsak/AI-Data-Analytics), where the web version is the `web/` folder on the `master` branch. That repository is where the project is developed and tested, including its own Greek page; this folder is a copy, updated by hand.
+
+The copy differs from `web/` in exactly two ways:
+
+- `projects/diabetes/LICENSE` exists only here. It is the project's MIT licence, copied unchanged from that repository's root. Keep it.
+- `web/data/parity.json` is left out on purpose. It is a test fixture: the project's export script writes it and its browser-parity test reads it, but the web pages never load it.
+
+To update the copy after a change has been merged into AI-Data-Analytics:
+
+1. Check that the change passed that repository's tests.
+2. Fetch the latest `master` into a local clone of AI-Data-Analytics (`git -C ../AI-Data-Analytics fetch origin`). These steps assume the clone sits next to this repository as `../AI-Data-Analytics` and that its working copy matches `origin/master` for the comparison in step 5.
+3. From the root of this repository, remove the current copy except its `LICENSE`:
+
+   ```bash
+   git rm -r -q -- projects/diabetes ':(exclude)projects/diabetes/LICENSE'
+   ```
+
+4. Extract the committed `web/` folder from AI-Data-Analytics, without `parity.json`, then stage it. Files deleted upstream stay deleted, and local changes in the other clone are not copied:
+
+   ```bash
+   git -C ../AI-Data-Analytics archive origin/master web | tar -x -C projects/diabetes --strip-components=1 --exclude web/data/parity.json
+   ```
+
+   ```bash
+   git add projects/diabetes
+   ```
+
+5. Compare the two folders. The output must list only `LICENSE` and `parity.json`:
+
+   ```bash
+   diff -rq ../AI-Data-Analytics/web projects/diabetes
+   ```
+
+6. Preview `/projects/diabetes/` and `/projects/diabetes/el/` locally, then commit, naming the AI-Data-Analytics commit you copied in the message.
+
+Nothing checks automatically that this copy is up to date, so repeat the comparison in step 5 whenever the project changes. The homepage, the circuit board, `404.html` and `sitemap.xml` link to the project pages; if their address changes, update those links too.
 
 ## CV downloads
 
-`cv-en.pdf` and `cv-el.pdf` are the CV downloads linked from the contact section of the English and Greek homepages. They are public copies of the Word CVs with the phone number and personal Gmail address replaced by info@tsakioan.com. The Word files themselves are not in the repository.
+`cv-en.pdf` and `cv-el.pdf` are the CV downloads on the English and Greek homepages. They are one-page public copies of the owner's CVs, kept as Word documents outside this repository. The phone number and personal email address are replaced by info@tsakioan.com.
 
-To update a CV, export the new version from Word as PDF (File → Save As → PDF, so the Aptos font is kept), apply the same contact change, and save it under the same name (`cv-en.pdf` or `cv-el.pdf`). Then change the asset version tag on all pages, as described below.
+The current PDFs were converted from the Word documents with LibreOffice and embed the Inter font, which LibreOffice substitutes for Word's Aptos font. A PDF exported from Word itself keeps Aptos instead. Either is fine; check that the PDF stays on one page, and use `pdffonts` to see which fonts it embeds.
+
+To update a CV:
+
+1. Edit the Word document.
+2. Export it as PDF.
+3. Check it has no phone number or personal email address.
+4. Save it as `cv-en.pdf` or `cv-el.pdf`.
+5. Change its version tag on the homepage as described in [Cache-busting](#cache-busting), then rebuild the Greek pages.
 
 ## Page not found
 
 `404.html` is the page GitHub Pages shows for any missing address. GitHub serves it at the missing address itself (for example `/el/old/page`), so its links and assets use paths from the site root (`/style.css`). It holds an English and a Greek version and shows Greek for missing addresses under `/el/` or for visitors who last viewed Greek pages; without JavaScript both versions are shown. It is marked `noindex` and is not in the sitemap. If you add a page, add it to the links on `404.html` too.
 
-## Updating files
+## Cache-busting
 
-Every page loads CSS, JS and the favicon with the same `?v=` tag (the date, plus a letter for a second change on the same day), so browsers fetch fresh copies after a change. When you edit an asset, change the tag on **all** pages (`index.html`, `network.html`, `print-test.html`, `privacy.html`, `el/privacy.html`, `404.html`), then rebuild the Greek pages.
+GitHub Pages lets browsers cache files for 10 minutes. To make a change show at once, pages load scripts, styles, the favicon and the printer test PDFs with a version tag such as `style.css?v=20261124a`: the date of the change, plus a letter for a further change on the same day. Each file has its own tag, so tags differ between files: for example, `network.js` uses `20261126a` while `network-core.js` uses `20261124a`, and the printer test PDFs use `?v=3`.
 
-`og-image.png` (1200×630) is the preview image shown when the site is shared on LinkedIn and other networks.
+When you change a file and want visitors to get it immediately, change its tag everywhere that file is loaded:
 
-## Free hosting on GitHub Pages
+- in the English pages (`index.html`, `network.html`, `print-test.html`, `privacy.html`, `404.html`) and in `el/privacy.html`, by hand;
+- in the other `el/` pages, by running `node tools/build-greek.mjs`, which copies the tags from the English pages. The Greek homepage's `translations.js` takes the same tag as `language.js` on `index.html`, so change that tag when you change `translations.js`.
 
-1. Put these files in the root of a public GitHub repository.
-2. Open Settings > Pages.
-3. Choose Deploy from a branch, select `main` and `/ (root)`, then Save.
-4. Wait for the Pages deployment and open the URL shown in Settings > Pages.
+`projects/diabetes/` does not use these tags on its scripts and styles; its files follow the AI-Data-Analytics repository, whose pages give their link-preview image its own `?v=`. The site's `og-image.png` and `og-image-el.png` carry no tag, so networks such as LinkedIn may keep showing a cached preview for a while after they change.
 
-## Connect tsakioan.com after registration
+## Hosting and domain
 
-Do not configure a domain you have not registered. First verify ownership using the TXT record provided by GitHub under your account Settings > Pages. Then set `tsakioan.com` in the repository's Settings > Pages > Custom domain. GitHub creates the CNAME file.
+The site is hosted on GitHub Pages from the root of the `main` branch (Settings > Pages > Deploy from a branch). `.nojekyll` makes GitHub publish the files as they are.
 
-At your registrar, configure the apex domain with GitHub Pages' documented A records, and `www` as a CNAME to `mrtsak.github.io`. Remove conflicting parking records. Enable Enforce HTTPS after GitHub provisions the certificate.
+`tsakioan.com` is set in Settings > Pages > Custom domain, which also writes the `CNAME` file. At the registrar, point the apex domain to GitHub Pages' documented A records and make `www` a CNAME to `mrtsak.github.io`, with no conflicting parking records. Keep *Enforce HTTPS* on in Settings > Pages. A new custom domain should first be verified with the TXT record GitHub provides under your account Settings > Pages. For the current records and steps, see GitHub's guide to [managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-Use the current official records and instructions:
-https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
-
-The domain registration is billed by the registrar. GitHub Pages hosting for this public repository is free under its current plan. Email inbox hosting is separate and is not needed for this website.
+The domain registration is billed by the registrar. GitHub Pages hosting for this public repository is free under its current plan. Email inbox hosting is separate and not needed for the website.
 
 ## Copyright and licences
 
@@ -78,7 +182,3 @@ To the extent protected by applicable law, the original code, design, text, imag
 The Diabetes project's results are derived from the "Diabetes prediction dataset" by Mohammed Mustafa (iammustafatz) on Kaggle, whose licence reads "Data files © Original Authors". The dataset is not included in this repository, and no ownership of it is claimed. Product, company and service names belong to their respective owners.
 
 Nothing here limits uses permitted by applicable law or the rights GitHub's Terms of Service give other users of this public repository, such as viewing and forking it. Permission requests: info@tsakioan.com
-
-## Preview locally
-
-Run `python -m http.server 8766` in this directory and open http://localhost:8766.
