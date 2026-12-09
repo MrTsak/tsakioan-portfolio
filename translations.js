@@ -168,7 +168,6 @@
     "Connect on LinkedIn": "Βρες με στο LinkedIn",
     "(opens in a new tab)": "(ανοίγει σε νέα καρτέλα)",
     "Ioannis Tsakalidis": "Ιωάννης Τσακαλίδης",
-    "© 2026 Ioannis Tsakalidis": "© 2026 Ιωάννης Τσακαλίδης",
     "Back to top": "Επιστροφή στην αρχή",
     "Privacy policy": "Πολιτική απορρήτου",
     "Tsakioan home": "Tsakioan — Αρχική",
