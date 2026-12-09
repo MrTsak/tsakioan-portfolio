@@ -11,8 +11,8 @@
       "Ο Ιωάννης Τσακαλίδης είναι τεχνικός υπολογιστών και δικτύων στη Λάρισα και σπουδάζει Τεχνητή Νοημοσύνη, με εμπειρία στην τεχνική υποστήριξη και τα δίκτυα.",
     "Computer and network technician in Larissa, Greece, studying Artificial Intelligence. IT support, networking and Xerox/Lexmark printer repair.":
       "Τεχνικός υπολογιστών και δικτύων στη Λάρισα, φοιτητής Τεχνητής Νοημοσύνης. Τεχνική υποστήριξη, δίκτυα και επισκευή εκτυπωτών Xerox και Lexmark.",
-    "tsakioan — Hands-on IT. From diagnosis to repair. Ioannis Tsakalidis, Larissa, Greece.":
-      "tsakioan — Πληροφορική στην πράξη. Από τη διάγνωση στην επισκευή. Ιωάννης Τσακαλίδης, Λάρισα.",
+    "tsakioan — Hands-on IT. Building towards smarter systems. Ioannis Tsakalidis, Larissa, Greece.":
+      "tsakioan — Τεχνική εμπειρία, με στόχο πιο έξυπνα συστήματα. Ιωάννης Τσακαλίδης, Λάρισα.",
     // Page titles, search descriptions and link previews of the calculator and test sheet
     "IP & network calculator · Tsakioan": "Υπολογιστής IP και υποδικτύου · Tsakioan",
     "Calculate IPv4 subnet details and compare printer and computer addresses in English or Greek.":

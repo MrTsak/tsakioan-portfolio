@@ -177,7 +177,7 @@ When you change a file and want visitors to get it immediately, change its tag e
 - in the English pages (`index.html`, `network.html`, `print-test.html`, `privacy.html`, `404.html`) and in `el/privacy.html`, by hand;
 - in the other `el/` pages, by running `node tools/build-greek.mjs`, which copies the tags from the English pages. The Greek homepage's `translations.js` takes the same tag as `language.js` on `index.html`, so change that tag when you change `translations.js`.
 
-`projects/diabetes/` does not use these tags on its scripts and styles; its files follow the AI-Data-Analytics repository, whose pages give their link-preview image its own `?v=`. The site's `og-image.png` and `og-image-el.png` carry no tag, so networks such as LinkedIn may keep showing a cached preview for a while after they change.
+`projects/diabetes/` does not use these tags on its scripts and styles; its files follow the AI-Data-Analytics repository, whose pages give their link-preview image its own `?v=`. The link-preview images `og-image.png` and `og-image-el.png` share one tag, set on the `og:image` address of each English page and in `el/privacy.html`; the build copies it to the other Greek pages. Change it when either image changes, so that networks such as LinkedIn fetch the new preview instead of a cached one (a network may still keep an old preview for a while).
 
 ## Hosting and domain
 
