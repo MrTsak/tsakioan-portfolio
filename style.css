@@ -138,6 +138,12 @@ nav a {
   color: var(--muted);
   margin: 0 10px;
 }
+/* The homepage label sits inside the h1 so the heading includes the name; it keeps the label's own type. */
+.hero h1 .eyebrow {
+  display: block;
+  font-family: var(--font);
+  line-height: 1.7;
+}
 h1,
 h2,
 h3,
