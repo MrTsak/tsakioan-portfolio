@@ -106,7 +106,13 @@ To update the copy after a change has been merged into AI-Data-Analytics:
 
 1. Check that the change passed that repository's tests.
 2. Fetch the latest `master` into a local clone of AI-Data-Analytics (`git -C ../AI-Data-Analytics fetch origin`). These steps assume the clone sits next to this repository as `../AI-Data-Analytics` and that its working copy matches `origin/master` for the comparison in step 5.
-3. From the root of this repository, remove the current copy except its `LICENSE`:
+3. From the root of this repository, make sure the working tree is clean. This command must print nothing; if it lists any files, commit or stash them first, so the sync cannot mix with other work:
+
+   ```bash
+   git status --porcelain
+   ```
+
+   Then remove the current copy except its `LICENSE`:
 
    ```bash
    git rm -r -q -- projects/diabetes ':(exclude)projects/diabetes/LICENSE'
@@ -121,6 +127,18 @@ To update the copy after a change has been merged into AI-Data-Analytics:
    ```bash
    git add projects/diabetes
    ```
+
+   If the extraction prints any error (for example `not a valid object name` or `does not look like a tar archive`), stop: do not run `git add` or commit. First restore the previous project files exactly as last committed, and remove any partly extracted files. Both commands only touch `projects/diabetes`, so changes elsewhere are kept:
+
+   ```bash
+   git restore --source=HEAD --staged --worktree -- projects/diabetes
+   ```
+
+   ```bash
+   git clean -fd -- projects/diabetes
+   ```
+
+   Check that `git status --porcelain` prints nothing again, fix the cause (usually a missing fetch or a wrong path to the clone), and retry from step 3.
 
 5. Compare the two folders. The output must list only `LICENSE` and `parity.json`:
 
