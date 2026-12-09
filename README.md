@@ -65,6 +65,20 @@ https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pag
 
 The domain registration is billed by the registrar. GitHub Pages hosting for this public repository is free under its current plan. Email inbox hosting is separate and is not needed for this website.
 
+## Copyright and licences
+
+© 2026 Ioannis Tsakalidis. All rights reserved. See [`LICENSE`](LICENSE).
+
+To the extent protected by applicable law, the original code, design, text, images and documents in this repository, including the CV and printer test sheet PDFs, may not be copied or reused without permission. The following are excluded and keep their own licences and copyright:
+
+- `projects/diabetes/` is the published web version of the Diabetes Data Analysis project, released under the MIT License. See [`projects/diabetes/LICENSE`](projects/diabetes/LICENSE), copied unchanged from [AI-Data-Analytics](https://github.com/MrTsak/AI-Data-Analytics/blob/master/LICENSE). The project is synced from that repository's `web/` folder, which does not contain the licence, so keep `projects/diabetes/LICENSE` when syncing.
+- DM Sans and Manrope fonts (`fonts/`, `projects/diabetes/vendor/fonts/`): SIL Open Font License 1.1; see the `*-OFL.txt` files beside them.
+- D3 7.9.0 and Observable Plot 0.6.16 (`projects/diabetes/vendor/`): ISC License; see `d3-LICENSE` and `plot-LICENSE` there.
+
+The Diabetes project's results are derived from the "Diabetes prediction dataset" by Mohammed Mustafa (iammustafatz) on Kaggle, whose licence reads "Data files © Original Authors". The dataset is not included in this repository, and no ownership of it is claimed. Product, company and service names belong to their respective owners.
+
+Nothing here limits uses permitted by applicable law or the rights GitHub's Terms of Service give other users of this public repository, such as viewing and forking it. Permission requests: info@tsakioan.com
+
 ## Preview locally
 
 Run `python -m http.server 8766` in this directory and open http://localhost:8766.

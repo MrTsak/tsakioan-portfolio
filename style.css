@@ -718,6 +718,9 @@ footer .wordmark {
     gap: 20px;
   }
   footer > span {
+    order: 1;
+  }
+  footer .footer-name {
     display: none;
   }
   .eyebrow {
