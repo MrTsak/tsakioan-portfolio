@@ -7,12 +7,12 @@
     // Page title, search description and link preview (head of index.html)
     "Ioannis Tsakalidis · IT & Artificial Intelligence":
       "Ιωάννης Τσακαλίδης | Τεχνικός Υπολογιστών και Δικτύων",
-    "Ioannis Tsakalidis — computer and network technician based in Larissa, Greece, studying Artificial Intelligence. Explore my background in IT support, networking and hardware.":
-      "Ιωάννης Τσακαλίδης — τεχνικός υπολογιστών και δικτύων στη Λάρισα και φοιτητής Τεχνητής Νοημοσύνης. Εξερεύνησε την εμπειρία μου σε τεχνική υποστήριξη, δίκτυα και υλικό.",
+    "Ioannis Tsakalidis is a computer and network technician in Larissa, Greece, studying Artificial Intelligence, with experience in IT support and networking.":
+      "Ο Ιωάννης Τσακαλίδης είναι τεχνικός υπολογιστών και δικτύων στη Λάρισα και σπουδάζει Τεχνητή Νοημοσύνη, με εμπειρία στην τεχνική υποστήριξη και τα δίκτυα.",
     "Computer and network technician in Larissa, Greece, studying Artificial Intelligence. IT support, networking and Xerox/Lexmark printer repair.":
       "Τεχνικός υπολογιστών και δικτύων στη Λάρισα, φοιτητής Τεχνητής Νοημοσύνης. Τεχνική υποστήριξη, δίκτυα και επισκευή εκτυπωτών Xerox και Lexmark.",
     "tsakioan — Hands-on IT. From diagnosis to repair. Ioannis Tsakalidis, Larissa, Greece.":
-      "tsakioan — Τεχνική υποστήριξη, δίκτυα και επισκευές. Ιωάννης Τσακαλίδης, Λάρισα.",
+      "tsakioan — Πληροφορική στην πράξη. Από τη διάγνωση στην επισκευή. Ιωάννης Τσακαλίδης, Λάρισα.",
     // Page titles, search descriptions and link previews of the calculator and test sheet
     "IP & network calculator · Tsakioan": "Υπολογιστής IP και υποδικτύου · Tsakioan",
     "Calculate IPv4 subnet details and compare printer and computer addresses in English or Greek.":

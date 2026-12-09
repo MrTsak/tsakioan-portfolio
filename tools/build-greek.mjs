@@ -115,11 +115,13 @@ function build(file, translateBody) {
     if (!html.includes('src="translations.js')) fail(`${file}: could not add translations.js`);
   }
 
-  // 4b. The homepage's structured data describes the Greek page in Greek.
+  // 4b. The homepage's structured data describes the Greek page in Greek. The WebSite and Person
+  // keep the same @id values as on the English page, so search engines treat them as one site
+  // and one person.
   if (file === "index.html") {
     const greekPerson = {
-      "@context": "https://schema.org",
       "@type": "Person",
+      "@id": site + "#person",
       name: "Ιωάννης Τσακαλίδης",
       alternateName: "Ioannis Tsakalidis",
       url: site + "el/",
@@ -139,14 +141,24 @@ function build(file, translateBody) {
         "Lexmark",
         "τεχνητή νοημοσύνη",
       ],
-      sameAs: ["https://www.linkedin.com/in/tsak/"],
+      sameAs: ["https://www.linkedin.com/in/tsak/", "https://github.com/MrTsak"],
     };
+    const website = {
+      "@type": "WebSite",
+      "@id": site + "#website",
+      url: site,
+      name: "tsakioan",
+      alternateName: "Ioannis Tsakalidis",
+      inLanguage: ["en", "el"],
+      publisher: { "@id": site + "#person" },
+    };
+    const graph = { "@context": "https://schema.org", "@graph": [website, greekPerson] };
     const block = /<script type="application\/ld\+json">[\s\S]*?<\/script>/;
     if (!block.test(html)) fail(`${file}: structured data block not found`);
     html = html.replace(
       block,
       () =>
-        `<script type="application/ld+json">\n${JSON.stringify(greekPerson, null, 2)}\n</script>`,
+        `<script type="application/ld+json">\n${JSON.stringify(graph, null, 2)}\n</script>`,
     );
   }
 
