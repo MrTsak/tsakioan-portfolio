@@ -197,6 +197,11 @@ em {
   font-size: 1.4rem;
   line-height: 1;
 }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .system-art {
   background: #15243a;
   border: 1px solid #314766;
