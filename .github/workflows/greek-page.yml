@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: 24
       - run: node tools/build-greek.mjs --check
+      - run: node tools/csp.mjs --check
