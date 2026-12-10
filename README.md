@@ -55,7 +55,7 @@ The Greek pages live in `el/`. Most are **generated** from the English pages by 
 - the title, description and link-preview text of all three generated pages;
 - the circuit board captions that `board.js` writes while the page is open. The Greek homepage loads `translations.js` for these, and `language.js` looks them up. The board's simulation text and component links are kept in `board.js` itself, in both languages.
 
-An empty Greek value removes that text from the Greek page on purpose. When English text is removed from the site, remove its entry too, so the file only holds text that is still in use.
+Inside a homepage section with an `id`, a key written as `#id text` (for example `"#skills Xerox & Lexmark"`) is used before the plain key, so the same English text can be translated differently in that section only. An empty Greek value removes that text from the Greek page on purpose. When English text is removed from the site, remove its entry too, so the file only holds text that is still in use.
 
 The build also sets the Greek page's language, canonical URL, `hreflang` and `og:locale` values and Greek link-preview image (`og-image-el.png`), rewrites the structured data in Greek, removes the English page's language redirect, and points the homepage's CV and project links to their Greek versions.
 
@@ -81,6 +81,7 @@ Two GitHub Actions workflows run on every push and pull request:
 The browser tests serve the site from a local web server and drive Chromium:
 
 - `tests/board-links.test.mjs` (English and Greek): each circuit board component shows only its own link (printer test sheet, calculator or Diabetes project), including after the simulations run. No other board link can be seen, focused or reached by screen readers, and each link's target file exists.
+- `tests/technical-skills.test.mjs` (English and Greek): the Technical skills section sits between Experience and Useful tools and has two groups of four cards with the agreed skills under the agreed categories (PowerShell under professional experience; Python, JavaScript, Docker, VMware and Hyper-V under development and learning). It also checks the heading structure, that the icons are hidden from screen readers and that the cards hold no links or buttons, and, at 1280, 1024, 768, 390 and 320px, the number of cards per row and that no text is clipped or overflows.
 - `tests/calculator-language.test.mjs`: switching language keeps the calculator's entered values and result, stale or misdirected hand-overs are ignored, and the calculator still works when `sessionStorage` is unavailable.
 
 To run them locally, with Playwright installed where Node.js can find it:
