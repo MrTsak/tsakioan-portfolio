@@ -130,15 +130,91 @@
     "From cabling and system setup to diagnosis and repair, my experience starts with making technology reliable.":
       "Έχω εργαστεί στην υποστήριξη χρηστών, στην εγκατάσταση δικτύων και στη συντήρηση και επισκευή εξοπλισμού, τόσο στον χώρο του πελάτη όσο και στο εργαστήριο.",
     "Structured cabling": "Δομημένη καλωδίωση",
-    "THE NEXT CHAPTER": "ΣΠΟΥΔΕΣ ΚΑΙ ΕΝΔΙΑΦΕΡΟΝΤΑ",
-    "From maintaining systems": "Προγραμματισμός,",
-    "to making them": "αυτοματισμοί και",
-    "smarter.": "τεχνητή νοημοσύνη",
-    "I’m studying Artificial Intelligence at Aegean College, with a growing interest in how programming and automation can make everyday IT work more efficient.":
-      "Μέσα από τις σπουδές μου στο Aegean College, μαθαίνω περισσότερα για τον προγραμματισμό και την τεχνητή νοημοσύνη. Με ενδιαφέρουν ιδιαίτερα οι εφαρμογές τους στην τεχνική υποστήριξη και στην αυτοματοποίηση καθημερινών εργασιών.",
-    "BSc (Hons) Computing (AI)": "BSc (Hons) Computing (Τεχνητή Νοημοσύνη)",
-    "University of Essex · Aegean College · In progress":
-      "University of Essex · Aegean College · Σε εξέλιξη",
+    // Education and qualifications (supplied wording; product and institution names stay in English)
+    "EDUCATION & QUALIFICATIONS":
+      "ΕΚΠΑΙΔΕΥΣΗ ΚΑΙ ΠΡΟΣΟΝΤΑ",
+    "Building knowledge. Expanding possibilities.":
+      "Διευρύνω τις γνώσεις μου. Ανοίγω νέους ορίζοντες.",
+    "Combining vocational training, academic studies and continuous professional development.":
+      "Συνδυάζω την επαγγελματική κατάρτιση, τις ακαδημαϊκές σπουδές και τη συνεχή επαγγελματική επιμόρφωση.",
+    "In progress":
+      "Σε εξέλιξη",
+    "BSc (Hons) Computing (Artificial Intelligence)":
+      "BSc (Hons) Computing – Τεχνητή Νοημοσύνη",
+    "University of Essex — delivered at Aegean College":
+      "University of Essex — μέσω του Aegean College",
+    "October 2025 – Expected June 2027":
+      "Οκτώβριος 2025 – Αναμενόμενη ολοκλήρωση: Ιούνιος 2027",
+    "Larissa, Greece":
+      "Λάρισα, Ελλάδα",
+    "Entered directly into the second year of the programme following previous vocational studies.":
+      "Απευθείας ένταξη στο δεύτερο έτος του προγράμματος σπουδών, κατόπιν προηγούμενης επαγγελματικής κατάρτισης.",
+    "Selected academic modules:":
+      "Επιλεγμένα μαθήματα σπουδών:",
+    "Advanced Programming":
+      "Προχωρημένος Προγραμματισμός",
+    "Object-Oriented Programming":
+      "Αντικειμενοστραφής Προγραμματισμός",
+    "Data Structures and Algorithms":
+      "Δομές Δεδομένων και Αλγόριθμοι",
+    "Database Development":
+      "Ανάπτυξη Βάσεων Δεδομένων",
+    "Computer Networks and Security":
+      "Δίκτυα Υπολογιστών και Ασφάλεια",
+    "Web Application Programming":
+      "Προγραμματισμός Διαδικτυακών Εφαρμογών",
+    "Machine Learning":
+      "Μηχανική Μάθηση",
+    "Supervised and Unsupervised Learning":
+      "Επιβλεπόμενη και Μη Επιβλεπόμενη Μάθηση",
+    "Computer Software Engineering":
+      "Τεχνικός Λογισμικού Η/Υ",
+    "IEK Omiros":
+      "ΙΕΚ Όμηρος",
+    "October 2024 – June 2025":
+      "Οκτώβριος 2024 – Ιούνιος 2025",
+    "Final grade: 10/10":
+      "Τελικός βαθμός: 10/10",
+    "Vocational Training Completion Certificate (VEK) — March 2026":
+      "Βεβαίωση Επαγγελματικής Κατάρτισης (ΒΕΚ) — Μάρτιος 2026",
+    "Post-secondary Apprenticeship Programme":
+      "Μεταλυκειακό Έτος – Τάξη Μαθητείας",
+    "Computer and Network Technician":
+      "Τεχνικός Η/Υ και Δικτύων Η/Υ",
+    "Completed August 2023":
+      "Ολοκλήρωση: Αύγουστος 2023",
+    "EOPPEP certification — 2025":
+      "Πιστοποίηση ΕΟΠΠΕΠ — 2025",
+    "EQF Level 5":
+      "Επίπεδο 5 του Ευρωπαϊκού Πλαισίου Προσόντων",
+    "Vocational Upper Secondary School Specialisation Diploma":
+      "Πτυχίο Επαγγελματικού Λυκείου",
+    "7th EPAL of Larissa":
+      "7ο Ημερήσιο ΕΠΑΛ Λάρισας",
+    "June 2022":
+      "Ιούνιος 2022",
+    "Final grade: 19/20 — Excellent":
+      "Βαθμός πτυχίου: 19/20 — Άριστα",
+    "EQF Level 4":
+      "Επίπεδο 4 του Ευρωπαϊκού Πλαισίου Προσόντων",
+    "CERTIFICATIONS & PROFESSIONAL DEVELOPMENT":
+      "ΠΙΣΤΟΠΟΙΗΣΕΙΣ ΚΑΙ ΕΠΑΓΓΕΛΜΑΤΙΚΗ ΕΠΙΜΟΡΦΩΣΗ",
+    "Official Technical Service Training":
+      "Επίσημη τεχνική εκπαίδευση",
+    "Ongoing manufacturer training covering multiple printer and multifunction device models.":
+      "Συνεχής επιμόρφωση από τη Xerox σε διαφορετικά μοντέλα εκτυπωτών και πολυμηχανημάτων.",
+    "Ongoing manufacturer training in printer diagnostics, maintenance and repair.":
+      "Συνεχής επιμόρφωση από τη Lexmark στη διάγνωση βλαβών, τη συντήρηση και την επισκευή εκτυπωτών.",
+    "Artificial Intelligence Course Completion Certificate":
+      "Πιστοποιητικό ολοκλήρωσης προγράμματος εκπαίδευσης στην Τεχνητή Νοημοσύνη",
+    "August 2026":
+      "Αύγουστος 2026",
+    "IEK Omiros / Gatehouse Awards":
+      "ΙΕΚ Όμηρος / Gatehouse Awards",
+    "AI Data Analyst Seminar":
+      "Σεμινάριο ανάλυσης δεδομένων με Τεχνητή Νοημοσύνη (AI Data Analyst)",
+    "Artificial Intelligence Seminar":
+      "Σεμινάριο Τεχνητής Νοημοσύνης",
     "Project: Diabetes Data Analysis": "Έργο: Ανάλυση δεδομένων διαβήτη",
     "An educational machine-learning project with an initial set of 100,000 records. Explore the data, compare two models and see how their estimates change with different input values.":
       "Εκπαιδευτικό έργο μηχανικής μάθησης με αρχικό σύνολο 100.000 εγγραφών. Δες τα δεδομένα, σύγκρινε δύο μοντέλα και δοκίμασε πώς αλλάζουν οι εκτιμήσεις τους με διαφορετικές τιμές εισόδου.",
