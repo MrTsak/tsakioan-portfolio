@@ -1,5 +1,5 @@
 // Education and qualifications section: the agreed university, vocational and professional-development
-// entries in both languages, the Diabetes project as its own block after it, and a layout that fits.
+// entries in both languages, followed by the Featured project section, and a layout that fits.
 // Run: node --test tests/*.test.mjs (needs Playwright; set REQUIRE_BROWSER=1 to fail instead of skip).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -57,7 +57,6 @@ const EXPECTED = {
       ['IEK Omiros / Gatehouse Awards', 'AI Data Analyst Seminar', '2025'],
       ['Aegean College', 'Artificial Intelligence Seminar', '2025'],
     ],
-    project: ['Project: Diabetes Data Analysis', 'Open the project →', '/projects/diabetes/'],
   },
   el: {
     label: 'ΕΚΠΑΙΔΕΥΣΗ ΚΑΙ ΠΡΟΣΟΝΤΑ',
@@ -85,7 +84,6 @@ const EXPECTED = {
       ['ΙΕΚ Όμηρος / Gatehouse Awards', 'Σεμινάριο ανάλυσης δεδομένων με Τεχνητή Νοημοσύνη (AI Data Analyst)', '2025'],
       ['Aegean College', 'Σεμινάριο Τεχνητής Νοημοσύνης', '2025'],
     ],
-    project: ['Έργο: Ανάλυση δεδομένων διαβήτη', 'Δες το έργο →', '/projects/diabetes/el/'],
   },
 };
 // Qualification cards per row: three on desktop, two (the third spanning) on tablets, one on phones.
@@ -96,8 +94,6 @@ const read = (page) => page.evaluate(() => {
   const texts = (root, sel) => [...root.querySelectorAll(sel)].map((e) => n(e.textContent));
   const section = document.getElementById('education');
   const uni = section.querySelector('.edu-featured');
-  const project = section.nextElementSibling;
-  const link = project.querySelector('a');
   return {
     order: [...document.querySelectorAll('main > section')].map((s) => s.id || s.className.split(' ')[0]),
     label: n(section.querySelector('.section-heading .eyebrow').textContent),
@@ -118,8 +114,6 @@ const read = (page) => page.evaluate(() => {
     headings: [...section.querySelectorAll('h2, h3, h4')].map((h) => h.tagName),
     iconsHidden: [...section.querySelectorAll('svg')].every((s) => s.getAttribute('aria-hidden') === 'true'),
     interactive: section.querySelectorAll('a, button, input, [tabindex]').length,
-    project: [n(project.querySelector('h2').textContent), n(link.textContent), new URL(link.href).pathname],
-    projectIsSeparate: project.tagName === 'SECTION' && !section.contains(project),
   };
 });
 
@@ -148,8 +142,7 @@ for (const lang of ['en', 'el']) {
       const at = got.order.indexOf('education');
       assert.ok(at > 0, 'education section exists');
       assert.equal(got.order[at - 1], 'tools', 'education follows Useful tools');
-      assert.equal(got.order[at + 1], 'learning', 'the project block follows education');
-      assert.equal(got.order[at + 2], 'contact', 'contact follows the project block');
+      assert.equal(got.order[at + 1], 'projects', 'the Featured project section follows education');
       assert.equal(got.label, want.label);
       assert.equal(got.heading, want.heading);
       assert.equal(got.intro, want.intro);
@@ -164,8 +157,6 @@ for (const lang of ['en', 'el']) {
       assert.deepEqual(got.headings, ['H2', 'H3', 'H3', 'H3', 'H3', 'H3', 'H4', 'H4', 'H4', 'H4', 'H4'], 'h2 > h3 > h4');
       assert.ok(got.iconsHidden, 'decorative icons are hidden from assistive technologies');
       assert.equal(got.interactive, 0, 'the section is informational, not interactive');
-      assert.ok(got.projectIsSeparate, 'the Diabetes project is its own block after Education');
-      assert.deepEqual(got.project, want.project);
       for (const [width, rows] of Object.entries(ROWS)) {
         await page.setViewportSize({ width: Number(width), height: 900 });
         const l = await layout(page);
