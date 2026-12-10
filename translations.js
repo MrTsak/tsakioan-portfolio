@@ -223,7 +223,7 @@
     "Applying programming, data analysis and machine learning to an interactive software project.":
       "Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.",
     "The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.":
-      "Η σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC των μοντέλων Random Forest και Logistic Regression και οι πίνακες σύγχυσής τους.",
+      "Σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC και πίνακες σύγχυσης για τα μοντέλα Random Forest και λογιστικής παλινδρόμησης.",
     "MACHINE LEARNING & DATA ANALYSIS":
       "ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ",
     "Diabetes Data Analysis":

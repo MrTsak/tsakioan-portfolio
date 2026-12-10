@@ -67,7 +67,7 @@ const EXPECTED = {
     buttons: [['Δες το έργο →', '/projects/diabetes/el/'], ['Προβολή πηγαίου κώδικα (ανοίγει σε νέα καρτέλα)', 'https://github.com/MrTsak/AI-Data-Analytics']],
     disclaimer: 'Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.',
     image: 'images/diabetes-models-el.webp',
-    alt: 'Η σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC των μοντέλων Random Forest και Logistic Regression και οι πίνακες σύγχυσής τους.',
+    alt: 'Σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC και πίνακες σύγχυσης για τα μοντέλα Random Forest και λογιστικής παλινδρόμησης.',
   },
 };
 const TAGS = ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'JavaScript', 'D3.js', 'Observable Plot'];
@@ -95,6 +95,7 @@ const read = (page) => page.evaluate(() => {
     image: img.getAttribute('src').replace(/^\.\.\//, ''),
     alt: img.alt,
     imageSize: [img.naturalWidth, img.naturalHeight, img.getAttribute('width'), img.getAttribute('height')],
+    deferred: img.loading === 'lazy' || img.getAttribute('decoding') === 'async',
     headings: [...section.querySelectorAll('h2, h3, h4')].map((h) => h.tagName),
   };
 });
@@ -122,11 +123,8 @@ for (const lang of ['en', 'el']) {
     try {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
       await page.goto(`http://localhost:${server.address().port}/${lang === 'el' ? 'el/' : ''}`);
-      await page.evaluate(async () => {
-        const img = document.querySelector('#projects img');
-        img.loading = 'eager';
-        if (!img.complete) await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
-      });
+      // The screenshot loads with the page; decode() waits until it can be drawn.
+      await page.evaluate(() => document.querySelector('#projects img').decode());
       const got = await read(page);
       const want = EXPECTED[lang];
       const at = got.order.indexOf('projects');
@@ -143,6 +141,7 @@ for (const lang of ['en', 'el']) {
         [...want.buttons[1], '_blank', 'noopener noreferrer'],
       ], 'live project and source code buttons');
       assert.deepEqual(got.imageSize, [1160, 790, '1160', '790'], 'screenshot loads at its declared size');
+      assert.equal(got.deferred, false, 'screenshot is neither lazy-loaded nor decoded asynchronously');
       assert.deepEqual(got.headings, ['H2', 'H3'], 'h2 section heading > h3 project title');
       for (const [width, side] of Object.entries(SIDE_BY_SIDE)) {
         await page.setViewportSize({ width: Number(width), height: 900 });
