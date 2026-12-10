@@ -221,10 +221,21 @@ function build(file, translateBody) {
 }
 
 // index.html: translate text between tags and aria-labels with translations.js.
+// Inside a <section id="..."> a key written as "#id text" takes priority over the plain key, so
+// the same English text can be translated differently in one section (for example the skills
+// card "Xerox & Lexmark", while the Experience tag of the same name stays in English).
 const untranslated = new Set();
 function translateHomepage(part) {
+  return part
+    .split(/(<section\b[^>]*\sid="[^"]+"[^>]*>[\s\S]*?<\/section>)/)
+    .map((chunk) => translateText(chunk, (chunk.match(/^<section\b[^>]*\sid="([^"]+)"/) || [])[1]))
+    .join("");
+}
+
+function translateText(part, sectionId) {
   part = part.replace(/>([^<]+)</g, (whole, text) => {
-    const greekText = lookup(text);
+    const scoped = sectionId ? greek[`#${sectionId} ${normalize(decode(text))}`] : undefined;
+    const greekText = scoped !== undefined ? scoped : lookup(text);
     // An empty translation is deliberate: the text is dropped from the Greek page.
     if (greekText !== undefined) {
       const [, lead, trail] = text.match(/^(\s*)[\s\S]*?(\s*)$/);

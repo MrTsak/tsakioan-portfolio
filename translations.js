@@ -173,6 +173,39 @@
     "Technical support skills": "Εμπειρία στην τεχνική υποστήριξη",
     "Fine line sample": "Δείγμα λεπτών γραμμών",
     "Grid sample": "Δείγμα πλέγματος",
+    // Technical skills. Product names (Windows Server, Python, ...) stay in English. "Structured cabling"
+    // is shared with the Experience tags above; "#skills Xerox & Lexmark" applies only in the skills
+    // section, so the Experience tag keeps its English text.
+    "TECHNICAL SKILLS": "ΤΕΧΝΙΚΕΣ ΔΕΞΙΟΤΗΤΕΣ",
+    "The technologies I work with.": "Οι τεχνολογίες με τις οποίες εργάζομαι.",
+    "A combination of professional IT experience, technical knowledge and continuous learning.":
+      "Ένας συνδυασμός επαγγελματικής εμπειρίας στην πληροφορική, τεχνικών γνώσεων και συνεχούς μάθησης.",
+    "PROFESSIONAL EXPERIENCE": "ΕΠΑΓΓΕΛΜΑΤΙΚΗ ΕΜΠΕΙΡΙΑ",
+    "IT Support & Systems": "Τεχνική υποστήριξη και συστήματα",
+    "Software deployment": "Εγκατάσταση και διάθεση λογισμικού",
+    "Networking": "Δίκτυα υπολογιστών",
+    "Routers & switches": "Routers και switches",
+    "Wireless access points": "Ασύρματα σημεία πρόσβασης",
+    "SMB & FTP": "SMB και FTP",
+    "Hardware & Diagnostics": "Εξοπλισμός και διάγνωση βλαβών",
+    "Advanced fault diagnostics": "Διάγνωση σύνθετων βλαβών",
+    "Hardware repairs": "Επισκευές εξοπλισμού",
+    "Computer assembly": "Συναρμολόγηση υπολογιστών",
+    "Component replacement": "Αντικατάσταση εξαρτημάτων",
+    "Firmware updates": "Αναβαθμίσεις firmware",
+    "Enterprise Printing": "Επαγγελματικά συστήματα εκτύπωσης",
+    "#skills Xerox & Lexmark": "Xerox και Lexmark",
+    "Network printing & scanning": "Δικτυακή εκτύπωση και σάρωση",
+    "DEVELOPMENT & CONTINUOUS LEARNING": "ΑΝΑΠΤΥΞΗ ΛΟΓΙΣΜΙΚΟΥ ΚΑΙ ΣΥΝΕΧΗΣ ΜΑΘΗΣΗ",
+    "Programming & Web": "Προγραμματισμός και ανάπτυξη ιστοσελίδων",
+    "HTML & CSS": "HTML και CSS",
+    "Development Tools": "Εργαλεία ανάπτυξης λογισμικού",
+    "Virtualisation & Containers": "Εικονικοποίηση και containers",
+    "AI & Data Analysis": "Τεχνητή νοημοσύνη και ανάλυση δεδομένων",
+    "Pandas & NumPy": "Pandas και NumPy",
+    "Machine learning": "Μηχανική μάθηση",
+    "Data preprocessing": "Προεπεξεργασία δεδομένων",
+    "Statistical analysis": "Στατιστική ανάλυση",
   };
   if (typeof module !== "undefined" && module.exports) module.exports = greek;
   else root.tsakGreek = greek;
