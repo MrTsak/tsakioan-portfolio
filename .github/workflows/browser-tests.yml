@@ -16,7 +16,9 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save --no-package-lock playwright@1.63.0
-      - run: npx playwright install --with-deps chromium
+      # The security policy tests also run in Firefox and WebKit.
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: node --test tests/*.test.mjs
         env:
           REQUIRE_BROWSER: "1"
+          REQUIRE_ALL_BROWSERS: "1"
