@@ -102,14 +102,14 @@
     "Hardware maintenance": "Συντήρηση εξοπλισμού",
     "Artificial intelligence": "Τεχνητή νοημοσύνη",
     "A FEW WORDS ABOUT ME": "ΛΙΓΑ ΛΟΓΙΑ ΓΙΑ ΕΜΕΝΑ",
-    "Curiosity meets": "Πώς δουλεύω",
-    "practical experience.": "και τι μαθαίνω.",
-    "I’m Ioannis, a computer and network technician based in Larissa, Greece. My background is hands-on: technical support, hardware maintenance, printer repair, and getting networks up and running.":
-      "Μου αρέσει να εντοπίζω την αιτία ενός προβλήματος και να βρίσκω μια λύση που λειτουργεί στην πράξη. Η δουλειά μου περιλαμβάνει υποστήριξη χρηστών, συντήρηση εξοπλισμού, επισκευές εκτυπωτών και εγκαταστάσεις δικτύων.",
-    "I’m also pursuing a BSc (Hons) in Computing (Artificial Intelligence) from the University of Essex, delivered at Aegean College, developing my understanding of programming, automation, and intelligent systems. I want to bring those two worlds together: real technical problems and thoughtful ways to solve them.":
-      "Παράλληλα, παρακολουθώ το πρόγραμμα BSc (Hons) Computing με κατεύθυνση την Τεχνητή Νοημοσύνη του University of Essex, στο Aegean College. Με ενδιαφέρει να αξιοποιώ τον προγραμματισμό και τους αυτοματισμούς για να λύνω καθημερινά προβλήματα της δουλειάς μου.",
-    "For me, good technical work also means communicating clearly with the people who depend on it.":
-      "Θεωρώ σημαντικό να εξηγώ καθαρά τι πρόβλημα υπάρχει, τι χρειάζεται να γίνει και πώς μπορεί να αποφευχθεί στο μέλλον.",
+    "Curiosity meets": "Η περιέργεια συναντά",
+    "practical experience.": "την πρακτική εμπειρία.",
+    "I enjoy understanding how technology works, identifying why things fail and finding practical ways to solve problems. My professional experience has taught me the importance of systematic troubleshooting, reliability and clear communication.":
+      "Μου αρέσει να κατανοώ πώς λειτουργεί η τεχνολογία, να εντοπίζω τις αιτίες των προβλημάτων και να βρίσκω πρακτικές λύσεις. Μέσα από την επαγγελματική μου εμπειρία, έχω κατανοήσει τη σημασία της μεθοδικής αντιμετώπισης προβλημάτων, της αξιοπιστίας και της αποτελεσματικής επικοινωνίας.",
+    "Working with computers, networks and printing systems has given me a practical foundation in IT. Through my studies in Artificial Intelligence, I’m building on that foundation by exploring programming, automation and intelligent systems.":
+      "Η ενασχόλησή μου με υπολογιστές, δίκτυα και εκτυπωτικά συστήματα μου έχει προσφέρει γερές βάσεις στον χώρο της πληροφορικής. Μέσα από τις σπουδές μου στην Τεχνητή Νοημοσύνη, διευρύνω τις γνώσεις μου στον προγραμματισμό, στους αυτοματισμούς και στα ευφυή συστήματα.",
+    "My goal is to bring these areas together, developing solutions that make technology more reliable, efficient and useful.":
+      "Στόχος μου είναι να συνδυάσω την πρακτική εμπειρία με αυτές τις γνώσεις, αναπτύσσοντας λύσεις που κάνουν την τεχνολογία πιο αξιόπιστη, αποδοτική και χρήσιμη.",
     "WHERE I’VE PUT IT INTO PRACTICE": "",
     "A foundation in": "Η επαγγελματική",
     "the real world.": "μου εμπειρία",
