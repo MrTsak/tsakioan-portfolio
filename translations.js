@@ -11,8 +11,8 @@
       "Ο Ιωάννης Τσακαλίδης είναι τεχνικός υπολογιστών και δικτύων στη Λάρισα και σπουδάζει Τεχνητή Νοημοσύνη, με εμπειρία στην τεχνική υποστήριξη και τα δίκτυα.",
     "Computer and network technician in Larissa, Greece, studying Artificial Intelligence. IT support, networking and Xerox/Lexmark printer repair.":
       "Τεχνικός υπολογιστών και δικτύων στη Λάρισα, φοιτητής Τεχνητής Νοημοσύνης. Τεχνική υποστήριξη, δίκτυα και επισκευή εκτυπωτών Xerox και Lexmark.",
-    "tsakioan — Hands-on IT. From diagnosis to repair. Ioannis Tsakalidis, Larissa, Greece.":
-      "tsakioan — Πληροφορική στην πράξη. Από τη διάγνωση στην επισκευή. Ιωάννης Τσακαλίδης, Λάρισα.",
+    "tsakioan — Hands-on IT. Building towards smarter systems. Ioannis Tsakalidis, Larissa, Greece.":
+      "tsakioan — Τεχνική εμπειρία, με στόχο πιο έξυπνα συστήματα. Ιωάννης Τσακαλίδης, Λάρισα.",
     // Page titles, search descriptions and link previews of the calculator and test sheet
     "IP & network calculator · Tsakioan": "Υπολογιστής IP και υποδικτύου · Tsakioan",
     "Calculate IPv4 subnet details and compare printer and computer addresses in English or Greek.":
@@ -54,10 +54,10 @@
       "Εντοπίζω βλάβες, επισκευάζω ή αντικαθιστώ εξαρτήματα και ελέγχω τη σωστή λειτουργία του εξοπλισμού μετά την επισκευή.",
     "Install drivers, operating systems and applications, and follow up on repairs to check reliability.":
       "Εγκαθιστώ προγράμματα οδήγησης, λειτουργικά συστήματα και εφαρμογές και παρακολουθώ την πορεία των επισκευών.",
-    "I’m Ioannis Tsakalidis, a computer and network technician based in Larissa. My experience spans IT support, networking, and servicing Xerox and Lexmark printing equipment. Alongside my work, I’m studying Artificial Intelligence.":
-      "Είμαι ο Ιωάννης Τσακαλίδης, τεχνικός υπολογιστών και δικτύων στη Λάρισα. Ασχολούμαι με την τεχνική υποστήριξη, την εγκατάσταση δικτύων και τη συντήρηση και επισκευή εκτυπωτών Xerox και Lexmark. Παράλληλα, σπουδάζω Πληροφορική με κατεύθυνση την Τεχνητή Νοημοσύνη.",
-    "From diagnosis": "δίκτυα",
-    "to repair.": "και επισκευές.",
+    "Computer and network technician with practical experience in IT support, networking and hardware diagnostics. Currently pursuing a BSc (Hons) in Computing (Artificial Intelligence), exploring how programming and automation can solve real-world technical problems.":
+      "Τεχνικός υπολογιστών και δικτύων με πρακτική εμπειρία στην τεχνική υποστήριξη, στα δίκτυα και στη διάγνωση βλαβών εξοπλισμού. Παράλληλα, σπουδάζω στο πρόγραμμα BSc (Hons) Computing με κατεύθυνση την Τεχνητή Νοημοσύνη και εξερευνώ πώς ο προγραμματισμός και οι αυτοματισμοί μπορούν να λύνουν πραγματικά τεχνικά προβλήματα.",
+    "Building towards": "με στόχο πιο",
+    "smarter systems.": "έξυπνα συστήματα.",
     "CURRENT ROLE": "ΤΩΡΙΝΗ ΘΕΣΗ",
     "Technical Services": "Εκπρόσωπος",
     Representative: "Τεχνικών Υπηρεσιών",
@@ -73,7 +73,7 @@
     "Let’s connect": "Επικοινωνία",
     "IOANNIS TSAKALIDIS": "ΙΩΑΝΝΗΣ ΤΣΑΚΑΛΙΔΗΣ",
     "LARISSA, GREECE": "ΛΑΡΙΣΑ, ΕΛΛΑΔΑ",
-    "Hands-on IT.": "Τεχνική υποστήριξη,",
+    "Hands-on IT.": "Τεχνική εμπειρία,",
     "Explore my background": "Δες την εμπειρία μου",
     "THE HANDS-ON SIDE": "ΓΝΩΡΙΣΕ ΤΗ ΔΟΥΛΕΙΑ ΜΟΥ",
     Power: "Ρεύμα",
@@ -138,6 +138,8 @@
     "Calculate network details and check whether two addresses share a subnet.":
       "Υπολόγισε τα στοιχεία ενός δικτύου και έλεγξε αν δύο διευθύνσεις ανήκουν στο ίδιο υποδίκτυο.",
     "Download CV (PDF)": "Κατέβασε το βιογραφικό μου (PDF)",
+    "Download CV": "Κατέβασε το βιογραφικό",
+    "(PDF)": "(PDF)",
     "KEEP THE CONVERSATION GOING": "ΑΣ ΜΙΛΗΣΟΥΜΕ",
     "Let’s talk": "Επικοινωνία",
     "technology.": "",

@@ -97,7 +97,10 @@ function build(file, translateBody) {
   translateAttr('property="og:image:alt"', "content");
   setAttr('rel="canonical"', "href", greekUrl);
   setAttr('property="og:url"', "content", greekUrl);
-  setAttr('property="og:image"', "content", site + "og-image-el.png");
+  // The Greek link-preview image keeps the English image's version tag.
+  const englishImage = (html.match(/property="og:image" content="([^"]*)"/) || [])[1] || "";
+  if (!englishImage.startsWith(site + "og-image.png")) fail(`${file}: unexpected og:image`);
+  setAttr('property="og:image"', "content", englishImage.replace("og-image.png", "og-image-el.png"));
   replaceOnce('property="og:locale" content="en_US"', 'property="og:locale" content="el_GR"');
   replaceOnce(
     'property="og:locale:alternate" content="el_GR"',
@@ -169,11 +172,12 @@ function build(file, translateBody) {
     return ` ${attr}="../${url}"`;
   });
 
-  // 6a. The homepage CV link points to the Greek CV on the Greek page, saved under a Greek name.
+  // 6a. The homepage CV links (hero and contact) point to the Greek CV on the Greek page, saved
+  // under a Greek name.
   if (file === "index.html") {
     const english = 'href="../cv-en.pdf" download="Ioannis-Tsakalidis-CV-English.pdf"';
-    if (!html.includes(english)) fail(`${file}: CV link not found`);
-    html = html.replace(english, 'href="../cv-el.pdf" download="Ioannis-Tsakalidis-CV-Greek.pdf"');
+    if (html.split(english).length !== 3) fail(`${file}: expected two CV links`);
+    html = html.replaceAll(english, 'href="../cv-el.pdf" download="Ioannis-Tsakalidis-CV-Greek.pdf"');
   }
 
   // 6b. The homepage's project link opens the Greek project page.
