@@ -134,6 +134,12 @@ To update the copy after a change has been merged into AI-Data-Analytics:
    git add projects/diabetes
    ```
 
+   If the project's `LICENSE` changed in AI-Data-Analytics, copy it over as well, so it stays identical to that repository's root licence:
+
+   ```bash
+   cp ../AI-Data-Analytics/LICENSE projects/diabetes/LICENSE && git add projects/diabetes/LICENSE
+   ```
+
    If the extraction prints any error (for example `not a valid object name` or `does not look like a tar archive`), stop: do not run `git add` or commit. First restore the previous project files exactly as last committed, and remove any partly extracted files. Both commands only touch `projects/diabetes`, so changes elsewhere are kept:
 
    ```bash
