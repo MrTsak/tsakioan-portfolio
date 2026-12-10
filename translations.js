@@ -215,10 +215,45 @@
       "Σεμινάριο ανάλυσης δεδομένων με Τεχνητή Νοημοσύνη (AI Data Analyst)",
     "Artificial Intelligence Seminar":
       "Σεμινάριο Τεχνητής Νοημοσύνης",
-    "Project: Diabetes Data Analysis": "Έργο: Ανάλυση δεδομένων διαβήτη",
-    "An educational machine-learning project with an initial set of 100,000 records. Explore the data, compare two models and see how their estimates change with different input values.":
-      "Εκπαιδευτικό έργο μηχανικής μάθησης με αρχικό σύνολο 100.000 εγγραφών. Δες τα δεδομένα, σύγκρινε δύο μοντέλα και δοκίμασε πώς αλλάζουν οι εκτιμήσεις τους με διαφορετικές τιμές εισόδου.",
-    "Open the project": "Δες το έργο",
+    // Featured project (supplied wording; technology and model names stay in English)
+    "FEATURED PROJECT":
+      "ΕΠΙΛΕΓΜΕΝΟ ΕΡΓΟ",
+    "Putting knowledge into practice.":
+      "Από τη γνώση στην πράξη.",
+    "Applying programming, data analysis and machine learning to an interactive software project.":
+      "Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.",
+    "The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.":
+      "Η σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC των μοντέλων Random Forest και Logistic Regression και οι πίνακες σύγχυσής τους.",
+    "MACHINE LEARNING & DATA ANALYSIS":
+      "ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ",
+    "Diabetes Data Analysis":
+      "Ανάλυση δεδομένων διαβήτη",
+    "An end-to-end educational machine learning project, from data preparation and model training to an interactive, browser-based application. Originally developed as a desktop application for a Gatehouse Awards qualification and later rebuilt for the web.":
+      "Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία των δεδομένων και την εκπαίδευση των μοντέλων έως τη δημιουργία μιας διαδραστικής διαδικτυακής εφαρμογής. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και στη συνέχεια μεταφέρθηκε στο διαδίκτυο.",
+    "Data preprocessing and exploratory statistical analysis.":
+      "Προεπεξεργασία δεδομένων και διερευνητική στατιστική ανάλυση.",
+    "K-means clustering and comparison of Random Forest and Logistic Regression models.":
+      "Ομαδοποίηση με τον αλγόριθμο K-means και σύγκριση των μοντέλων Random Forest και Logistic Regression.",
+    "Interactive data visualisations and model predictions calculated locally in the browser.":
+      "Διαδραστικές απεικονίσεις δεδομένων και υπολογισμός των προβλέψεων των μοντέλων τοπικά στον φυλλομετρητή.",
+    "Automated testing and validation of consistency between Python and JavaScript model predictions.":
+      "Αυτοματοποιημένοι έλεγχοι και επαλήθευση της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.",
+    "Cleaned records":
+      "Εγγραφές μετά τον καθαρισμό",
+    "#projects 96,128":
+      "96.128",
+    "Best test-set ROC-AUC":
+      "Καλύτερη τιμή ROC-AUC στο σύνολο ελέγχου",
+    "#projects 0.963":
+      "0,963",
+    "Predictive models":
+      "Μοντέλα πρόβλεψης",
+    "Explore project":
+      "Δες το έργο",
+    "View source":
+      "Προβολή πηγαίου κώδικα",
+    "Educational project. Not intended for medical use or diagnosis.":
+      "Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.",
     "FROM MY EVERYDAY WORK": "ΑΠΟ ΤΗΝ ΚΑΘΗΜΕΡΙΝΗ ΜΟΥ ΔΟΥΛΕΙΑ",
     "Useful tools": "Χρήσιμα εργαλεία",
     "Free to use in your browser, on any computer.": "Δωρεάν, στον browser σου, από οποιονδήποτε υπολογιστή.",

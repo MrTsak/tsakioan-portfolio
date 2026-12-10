@@ -31,6 +31,7 @@ The professional background is based on the owner's LinkedIn profile. The site c
 | `cv-en.pdf`, `cv-el.pdf` | CV downloads. |
 | `fonts/` | Self-hosted DM Sans and Manrope fonts with their licences. |
 | `og-image.png`, `og-image-el.png`, `favicon.svg` | Link-preview images (1200×630) and browser icon. |
+| `images/` | Screenshots of the Diabetes Data Analysis project for the homepage's Featured project section, in English and Greek (WebP, 1160×790). |
 | `sitemap.xml`, `robots.txt`, `CNAME`, `.nojekyll` | Search engine and GitHub Pages configuration. |
 | `tools/build-greek.mjs` | Generates the Greek pages. |
 | `tests/`, `.github/workflows/` | Browser tests and GitHub Actions checks. |
@@ -49,15 +50,15 @@ The Greek pages live in `el/`. Most are **generated** from the English pages by 
 | `network.html` | `network-strings.js` (each key is `[English, Greek]`; elements use `data-t="key"`) | `el/network.html` |
 | `print-test.html` | the `data-en` / `data-el` attributes on each element | `el/print-test.html` |
 
-`translations.js` maps English text to Greek. Each key is the exact English text of one element (a text node, `aria-label` or metadata value), with line breaks and repeated spaces collapsed; parts of longer text are not translated. It holds:
+`translations.js` maps English text to Greek. Each key is the exact English text of one element (a text node, `aria-label`, image `alt` text or metadata value), with line breaks and repeated spaces collapsed; parts of longer text are not translated. It holds:
 
-- the homepage's text and `aria-label`s;
+- the homepage's text, `aria-label`s and image `alt` text;
 - the title, description and link-preview text of all three generated pages;
 - the circuit board captions that `board.js` writes while the page is open. The Greek homepage loads `translations.js` for these, and `language.js` looks them up. The board's simulation text and component links are kept in `board.js` itself, in both languages.
 
 Inside a homepage section with an `id`, a key written as `#id text` (for example `"#skills Xerox & Lexmark"`) is used before the plain key, so the same English text can be translated differently in that section only. An empty Greek value removes that text from the Greek page on purpose. When English text is removed from the site, remove its entry too, so the file only holds text that is still in use.
 
-The build also sets the Greek page's language, canonical URL, `hreflang` and `og:locale` values and Greek link-preview image (`og-image-el.png`), rewrites the structured data in Greek, removes the English page's language redirect, and points the homepage's CV and project links to their Greek versions.
+The build also sets the Greek page's language, canonical URL, `hreflang` and `og:locale` values and Greek link-preview image (`og-image-el.png`), rewrites the structured data in Greek, removes the English page's language redirect, and points the homepage's CV and project links, and the featured project's screenshot, to their Greek versions.
 
 `el/privacy.html` is the exception: the Greek privacy policy is a translation **maintained by hand**. When you change `privacy.html`, update `el/privacy.html` to match and give both the same *Last updated* date; the build and the GitHub check fail if the dates differ.
 
@@ -81,8 +82,9 @@ Two GitHub Actions workflows run on every push and pull request:
 The browser tests serve the site from a local web server and drive Chromium:
 
 - `tests/board-links.test.mjs` (English and Greek): each circuit board component shows only its own link (printer test sheet, calculator or Diabetes project), including after the simulations run. No other board link can be seen, focused or reached by screen readers, and each link's target file exists.
+- `tests/projects.test.mjs` (English and Greek): the Featured project section sits between Education and Contact and holds exactly one project, with the agreed text, metrics (96,128 cleaned records, 0.963 best test-set ROC-AUC, 2 models), technology tags and disclaimer. It also checks that the screenshot and its `alt` text match the page language and load at their declared size, that the buttons open the project page for that language and the source code on GitHub (in a new tab), the heading structure, and, at 1280, 1024, 768, 390 and 320px, whether the screenshot sits beside or above the summary and that nothing is clipped or overflows.
 - `tests/technical-skills.test.mjs` (English and Greek): the Technical skills section sits between Experience and Useful tools and has two groups of four cards with the agreed skills under the agreed categories (PowerShell under professional experience; Python, JavaScript, Docker, VMware and Hyper-V under development and learning). It also checks the heading structure, that the icons are hidden from screen readers and that the cards hold no links or buttons, and, at 1280, 1024, 768, 390 and 320px, the number of cards per row and that no text is clipped or overflows.
-- `tests/education.test.mjs` (English and Greek): the Education and qualifications section sits between Useful tools and the Diabetes project block, with the agreed text for the university card, its eight modules, the three vocational qualifications (no EQF level on the IEK card) and the five professional-development entries. It also checks the heading structure, that the icons are hidden from screen readers, that the section holds no links or buttons, that the project block keeps its heading and link (to the Greek project page on the Greek homepage), and, at 1280, 1024, 768, 390 and 320px, the number of card rows and that no text is clipped or overflows.
+- `tests/education.test.mjs` (English and Greek): the Education and qualifications section sits between Useful tools and the Featured project section, with the agreed text for the university card, its eight modules, the three vocational qualifications (no EQF level on the IEK card) and the five professional-development entries. It also checks the heading structure, that the icons are hidden from screen readers, that the section holds no links or buttons, and, at 1280, 1024, 768, 390 and 320px, the number of card rows and that no text is clipped or overflows.
 - `tests/calculator-language.test.mjs`: switching language keeps the calculator's entered values and result, stale or misdirected hand-overs are ignored, and the calculator still works when `sessionStorage` is unavailable.
 
 To run them locally, with Playwright installed where Node.js can find it:

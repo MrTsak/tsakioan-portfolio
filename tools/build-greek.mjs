@@ -186,6 +186,13 @@ function build(file, translateBody) {
     html = html.replace('href="../projects/diabetes/"', 'href="../projects/diabetes/el/"');
   }
 
+  // 6c. The featured project's screenshot shows the Greek version of the project.
+  if (file === "index.html") {
+    const image = 'src="../images/diabetes-models-en.webp"';
+    if (!html.includes(image)) fail(`${file}: project screenshot not found`);
+    html = html.replace(image, 'src="../images/diabetes-models-el.webp"');
+  }
+
   // 6. The language switch points back to the English page.
   const toggle = /<a\s[^>]*?\b(class="language-toggle"|id="language")[^>]*>[\s\S]*?<\/a\s*>/;
   if (!toggle.test(html)) fail(`${file}: no language switch found`);
@@ -220,7 +227,7 @@ function build(file, translateBody) {
   }
 }
 
-// index.html: translate text between tags and aria-labels with translations.js.
+// index.html: translate text between tags, aria-labels and image alt text with translations.js.
 // Inside a <section id="..."> a key written as "#id text" takes priority over the plain key, so
 // the same English text can be translated differently in one section (for example the skills
 // card "Xerox & Lexmark", while the Experience tag of the same name stays in English).
@@ -248,9 +255,9 @@ function translateText(part, sectionId) {
 }
 
 function translateLabels(part) {
-  return part.replace(/\saria-label="([^"]*)"/g, (whole, label) => {
+  return part.replace(/\s(aria-label|alt)="([^"]*)"/g, (whole, attr, label) => {
     const greekText = lookup(label);
-    return greekText ? ` aria-label="${encodeAttr(greekText)}"` : whole;
+    return greekText ? ` ${attr}="${encodeAttr(greekText)}"` : whole;
   });
 }
 

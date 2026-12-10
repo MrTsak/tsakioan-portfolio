@@ -1,0 +1,160 @@
+// Featured project section: one project card with the agreed text, metrics and technologies in
+// both languages, the screenshot that matches the page language, working links and a layout that fits.
+// Run: node --test tests/*.test.mjs (needs Playwright; set REQUIRE_BROWSER=1 to fail instead of skip).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright')); } catch {
+  try { ({ chromium } = require('/opt/node-tools/node_modules/playwright')); } catch { chromium = null; }
+}
+if (!chromium && process.env.REQUIRE_BROWSER) throw new Error('REQUIRE_BROWSER is set but Playwright is not installed');
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
+
+function serve() {
+  const server = createServer(async (req, res) => {
+    let rel = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+    if (rel.endsWith('/')) rel = join(rel, 'index.html');
+    try {
+      res.writeHead(200, { 'content-type': TYPES[extname(rel)] || 'application/octet-stream' }).end(await readFile(join(ROOT, rel)));
+    } catch { res.writeHead(404).end(); }
+  });
+  return new Promise((resolve) => server.listen(0, () => resolve(server)));
+}
+
+const EXPECTED = {
+  en: {
+    label: 'FEATURED PROJECT',
+    heading: 'Putting knowledge into practice.',
+    intro: 'Applying programming, data analysis and machine learning to an interactive software project.',
+    category: 'MACHINE LEARNING & DATA ANALYSIS',
+    title: 'Diabetes Data Analysis',
+    description: 'An end-to-end educational machine learning project, from data preparation and model training to an interactive, browser-based application. Originally developed as a desktop application for a Gatehouse Awards qualification and later rebuilt for the web.',
+    features: [
+      'Data preprocessing and exploratory statistical analysis.',
+      'K-means clustering and comparison of Random Forest and Logistic Regression models.',
+      'Interactive data visualisations and model predictions calculated locally in the browser.',
+      'Automated testing and validation of consistency between Python and JavaScript model predictions.',
+    ],
+    metrics: [['96,128', 'Cleaned records'], ['0.963', 'Best test-set ROC-AUC'], ['2', 'Predictive models']],
+    buttons: [['Explore project →', '/projects/diabetes/'], ['View source (opens in a new tab)', 'https://github.com/MrTsak/AI-Data-Analytics']],
+    disclaimer: 'Educational project. Not intended for medical use or diagnosis.',
+    image: 'images/diabetes-models-en.webp',
+    alt: 'The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.',
+  },
+  el: {
+    label: 'ΕΠΙΛΕΓΜΕΝΟ ΕΡΓΟ',
+    heading: 'Από τη γνώση στην πράξη.',
+    intro: 'Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.',
+    category: 'ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ',
+    title: 'Ανάλυση δεδομένων διαβήτη',
+    description: 'Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία των δεδομένων και την εκπαίδευση των μοντέλων έως τη δημιουργία μιας διαδραστικής διαδικτυακής εφαρμογής. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και στη συνέχεια μεταφέρθηκε στο διαδίκτυο.',
+    features: [
+      'Προεπεξεργασία δεδομένων και διερευνητική στατιστική ανάλυση.',
+      'Ομαδοποίηση με τον αλγόριθμο K-means και σύγκριση των μοντέλων Random Forest και Logistic Regression.',
+      'Διαδραστικές απεικονίσεις δεδομένων και υπολογισμός των προβλέψεων των μοντέλων τοπικά στον φυλλομετρητή.',
+      'Αυτοματοποιημένοι έλεγχοι και επαλήθευση της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.',
+    ],
+    metrics: [['96.128', 'Εγγραφές μετά τον καθαρισμό'], ['0,963', 'Καλύτερη τιμή ROC-AUC στο σύνολο ελέγχου'], ['2', 'Μοντέλα πρόβλεψης']],
+    buttons: [['Δες το έργο →', '/projects/diabetes/el/'], ['Προβολή πηγαίου κώδικα (ανοίγει σε νέα καρτέλα)', 'https://github.com/MrTsak/AI-Data-Analytics']],
+    disclaimer: 'Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.',
+    image: 'images/diabetes-models-el.webp',
+    alt: 'Η σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC των μοντέλων Random Forest και Logistic Regression και οι πίνακες σύγχυσής τους.',
+  },
+};
+const TAGS = ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'JavaScript', 'D3.js', 'Observable Plot'];
+
+const read = (page) => page.evaluate(() => {
+  const n = (t) => t.replace(/\s+/g, ' ').trim();
+  const texts = (root, sel) => [...root.querySelectorAll(sel)].map((e) => n(e.textContent));
+  const section = document.getElementById('projects');
+  const img = section.querySelector('img');
+  return {
+    order: [...document.querySelectorAll('main > section')].map((s) => s.id || s.className.split(' ')[0]),
+    projectSections: document.querySelectorAll('#projects, section.learning, .learning-card').length,
+    cards: section.querySelectorAll('article').length,
+    label: n(section.querySelector('.section-heading .eyebrow').textContent),
+    heading: n(section.querySelector('h2').textContent),
+    intro: n(section.querySelector('.section-heading > p').textContent),
+    category: n(section.querySelector('.project-category').textContent),
+    title: n(section.querySelector('article h3').textContent),
+    description: n(section.querySelector('.project-description').textContent),
+    features: texts(section, '.project-features li'),
+    metrics: [...section.querySelectorAll('.project-metrics > div')].map((d) => [n(d.querySelector('dd').textContent), n(d.querySelector('dt').textContent)]),
+    tags: texts(section, '.project-tags li'),
+    buttons: [...section.querySelectorAll('a')].map((a) => [n(a.textContent), a.href.startsWith(location.origin) ? new URL(a.href).pathname : a.href, a.target, a.rel]),
+    disclaimer: n(section.querySelector('.project-disclaimer').textContent),
+    image: img.getAttribute('src').replace(/^\.\.\//, ''),
+    alt: img.alt,
+    imageSize: [img.naturalWidth, img.naturalHeight, img.getAttribute('width'), img.getAttribute('height')],
+    headings: [...section.querySelectorAll('h2, h3, h4')].map((h) => h.tagName),
+  };
+});
+
+const layout = (page) => page.evaluate(() => {
+  const section = document.getElementById('projects');
+  const card = section.querySelector('.project-feature').getBoundingClientRect();
+  const clipped = [...section.querySelectorAll('*:not(.sr-only)')]
+    .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible').length;
+  const spill = [...section.querySelectorAll('.project-feature *:not(.sr-only)')].filter((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width && (r.right > card.right + 0.5 || r.left < card.left - 0.5 || r.bottom > card.bottom + 0.5);
+  }).length;
+  const shot = section.querySelector('.project-shot').getBoundingClientRect();
+  const info = section.querySelector('.project-summary').getBoundingClientRect();
+  return { sideBySide: info.left >= shot.right, clipped, spill, overflow: document.documentElement.scrollWidth > innerWidth };
+});
+// The screenshot sits beside the summary on wide screens and above it from 1000px down.
+const SIDE_BY_SIDE = { 1280: true, 1024: true, 768: false, 390: false, 320: false };
+
+for (const lang of ['en', 'el']) {
+  test(`featured project section content and layout (${lang})`, { skip: !chromium && 'playwright not installed', timeout: 60000 }, async () => {
+    const server = await serve();
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+      await page.goto(`http://localhost:${server.address().port}/${lang === 'el' ? 'el/' : ''}`);
+      await page.evaluate(async () => {
+        const img = document.querySelector('#projects img');
+        img.loading = 'eager';
+        if (!img.complete) await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
+      });
+      const got = await read(page);
+      const want = EXPECTED[lang];
+      const at = got.order.indexOf('projects');
+      assert.ok(at > 0, 'projects section exists');
+      assert.equal(got.order[at - 1], 'education', 'projects follows Education');
+      assert.equal(got.order[at + 1], 'contact', 'projects precedes Contact');
+      assert.equal(got.projectSections, 1, 'the old standalone project card is gone');
+      assert.equal(got.cards, 1, 'exactly one featured project');
+      for (const key of ['label', 'heading', 'intro', 'category', 'title', 'description', 'features', 'metrics', 'disclaimer', 'image', 'alt'])
+        assert.deepEqual(got[key], want[key], key);
+      assert.deepEqual(got.tags, TAGS, 'technology tags');
+      assert.deepEqual(got.buttons, [
+        [...want.buttons[0], '', ''],
+        [...want.buttons[1], '_blank', 'noopener noreferrer'],
+      ], 'live project and source code buttons');
+      assert.deepEqual(got.imageSize, [1160, 790, '1160', '790'], 'screenshot loads at its declared size');
+      assert.deepEqual(got.headings, ['H2', 'H3'], 'h2 section heading > h3 project title');
+      for (const [width, side] of Object.entries(SIDE_BY_SIDE)) {
+        await page.setViewportSize({ width: Number(width), height: 900 });
+        const l = await layout(page);
+        assert.equal(l.sideBySide, side, `${width}px: screenshot ${side ? 'beside' : 'above'} the summary`);
+        assert.equal(l.overflow, false, `${width}px: no horizontal page overflow`);
+        assert.equal(l.clipped, 0, `${width}px: no clipped text`);
+        assert.equal(l.spill, 0, `${width}px: nothing outside the card`);
+      }
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  });
+}

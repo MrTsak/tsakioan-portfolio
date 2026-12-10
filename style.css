@@ -807,37 +807,178 @@ h3 {
   border-radius: 30px;
   color: #3b5373;
 }
-/* Diabetes project: the card that used to close the studies panel, now on its own after Education. */
-.learning {
-  padding-top: 56px;
+/* Featured project: one card with a real screenshot of the project beside its summary, then the
+   key features, metrics and disclaimer across the full width. */
+.projects {
   padding-bottom: 0;
 }
-.learning-card {
-  padding: 52px;
-  background: #192c46;
-  border: 1px solid #345478;
+.projects .section-heading > p {
+  color: var(--muted);
+}
+.project-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 40px 48px;
+  padding: 36px;
+  background: #15243a;
+  border: 1px solid #314766;
   border-radius: 12px;
 }
-.learning-project {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-}
-.learning-project p {
-  max-width: 590px;
-  color: #b5c5db;
+.project-shot {
   margin: 0;
+  align-self: start;
 }
-/* The project title is the block's heading, set in the same type as the paragraph title it replaced. */
-.learning-project .learning-project-title {
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #345478;
+  border-radius: 8px;
+}
+.project-category {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+  color: var(--accent);
+}
+.project-summary h3 {
+  margin: 0 0 16px;
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  overflow-wrap: break-word;
+}
+.project-description {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.project-tags li {
+  padding: 4px 11px;
+  background: #192c46;
+  border: 1px solid #345478;
+  border-radius: 8px;
+  color: #c3d1e4;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.project-details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 24px 48px;
+  padding-top: 32px;
+  border-top: 1px solid #2a3c56;
+}
+.project-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.project-features li {
+  position: relative;
+  padding-left: 16px;
+}
+.project-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.project-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  align-self: start;
+}
+.project-metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 18px;
+  border-left: 1px solid #314766;
+}
+.project-metrics dd {
+  margin: 0;
+  font: 500 2rem/1.1 var(--display);
+  letter-spacing: -1px;
   color: var(--ink);
-  font: 600 1.0625rem/1.7 var(--font);
-  letter-spacing: normal;
-  margin-bottom: 6px;
 }
-.learning-project .button {
-  flex-shrink: 0;
+.project-metrics dt {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.project-disclaimer {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+@media (max-width: 1239px) {
+  .project-details {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1000px) {
+  .project-feature {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px;
+  }
+  .project-details {
+    padding-top: 28px;
+  }
+}
+@media (max-width: 600px) {
+  .project-feature {
+    padding: 20px;
+  }
+  .project-features {
+    grid-template-columns: 1fr;
+  }
+  .project-metrics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .project-metrics > div {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0 0 0 14px;
+  }
+  .project-metrics dd {
+    flex-shrink: 0;
+    font-size: 1.5rem;
+  }
 }
 .contact {
   padding-top: 110px;
@@ -940,18 +1081,10 @@ footer .wordmark {
   .experience-list article {
     gap: 40px;
   }
-  .learning-card {
-    padding: 35px;
-  }
 }
 @media (max-width: 720px) {
   .wrap {
     width: calc(100% - 40px);
-  }
-  .learning-project {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
   }
   .site-header {
     min-height: 85px;
@@ -1034,13 +1167,6 @@ footer .wordmark {
   }
   h3 {
     font-size: 1.6rem;
-  }
-  .learning {
-    padding-top: 44px;
-    padding-bottom: 0;
-  }
-  .learning-card {
-    padding: 28px 23px;
   }
   .contact-bottom {
     display: block;

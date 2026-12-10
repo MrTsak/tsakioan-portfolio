@@ -35,7 +35,7 @@
     <link rel="icon" href="../favicon.svg?v=20261124a" type="image/svg+xml" />
     <link rel="preload" href="../fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../style.css?v=20261210b" />
+    <link rel="stylesheet" href="../style.css?v=20261210c" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -672,20 +672,71 @@
           </ul>
         </div>
       </section>
-      <section class="learning wrap section" aria-labelledby="project-title">
-        <div class="learning-card">
-          <div class="learning-project">
-            <div>
-              <h2 class="learning-project-title" id="project-title">Έργο: Ανάλυση δεδομένων διαβήτη</h2>
-              <p>
-                Εκπαιδευτικό έργο μηχανικής μάθησης με αρχικό σύνολο 100.000 εγγραφών. Δες τα δεδομένα, σύγκρινε δύο μοντέλα και δοκίμασε πώς αλλάζουν οι εκτιμήσεις τους με διαφορετικές τιμές εισόδου.
-              </p>
-            </div>
-            <a class="button button-light" href="../projects/diabetes/el/"
-              >Δες το έργο <span aria-hidden="true">→</span></a
-            >
+      <section class="projects wrap section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ΕΠΙΛΕΓΜΕΝΟ ΕΡΓΟ</p>
+            <h2 id="projects-title">Από τη γνώση στην πράξη.</h2>
           </div>
+          <p>
+            Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.
+          </p>
         </div>
+        <article class="project-feature" aria-labelledby="project-title">
+          <figure class="project-shot">
+            <img
+              src="../images/diabetes-models-el.webp"
+              width="1160"
+              height="790"
+              loading="lazy"
+              decoding="async"
+              alt="Η σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC των μοντέλων Random Forest και Logistic Regression και οι πίνακες σύγχυσής τους."
+            />
+          </figure>
+          <div class="project-summary">
+            <p class="project-category">ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ</p>
+            <h3 id="project-title">Ανάλυση δεδομένων διαβήτη</h3>
+            <p class="project-description">
+              Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία των δεδομένων και την εκπαίδευση των μοντέλων έως τη δημιουργία μιας διαδραστικής διαδικτυακής εφαρμογής. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και στη συνέχεια μεταφέρθηκε στο διαδίκτυο.
+            </p>
+            <ul class="project-tags" role="list">
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>scikit-learn</li>
+              <li>JavaScript</li>
+              <li>D3.js</li>
+              <li>Observable Plot</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button" href="../projects/diabetes/el/"
+                >Δες το έργο <span aria-hidden="true">→</span></a
+              ><a
+                class="button button-light"
+                href="https://github.com/MrTsak/AI-Data-Analytics"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Προβολή πηγαίου κώδικα<span class="sr-only"> (ανοίγει σε νέα καρτέλα)</span></a
+              >
+            </div>
+          </div>
+          <div class="project-details">
+            <ul class="project-features" role="list">
+              <li>Προεπεξεργασία δεδομένων και διερευνητική στατιστική ανάλυση.</li>
+              <li>Ομαδοποίηση με τον αλγόριθμο K-means και σύγκριση των μοντέλων Random Forest και Logistic Regression.</li>
+              <li>Διαδραστικές απεικονίσεις δεδομένων και υπολογισμός των προβλέψεων των μοντέλων τοπικά στον φυλλομετρητή.</li>
+              <li>Αυτοματοποιημένοι έλεγχοι και επαλήθευση της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.</li>
+            </ul>
+            <dl class="project-metrics">
+              <div><dt>Εγγραφές μετά τον καθαρισμό</dt><dd>96.128</dd></div>
+              <div><dt>Καλύτερη τιμή ROC-AUC στο σύνολο ελέγχου</dt><dd>0,963</dd></div>
+              <div><dt>Μοντέλα πρόβλεψης</dt><dd>2</dd></div>
+            </dl>
+            <p class="project-disclaimer">
+              Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.
+            </p>
+          </div>
+        </article>
       </section>
       <section class="contact wrap section" id="contact" aria-labelledby="contact-title">
         <p class="eyebrow">ΑΣ ΜΙΛΗΣΟΥΜΕ</p>

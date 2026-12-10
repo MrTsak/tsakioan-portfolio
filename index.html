@@ -41,7 +41,7 @@
     <link rel="icon" href="favicon.svg?v=20261124a" type="image/svg+xml" />
     <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261210b" />
+    <link rel="stylesheet" href="style.css?v=20261210c" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -708,22 +708,74 @@
           </ul>
         </div>
       </section>
-      <section class="learning wrap section" aria-labelledby="project-title">
-        <div class="learning-card">
-          <div class="learning-project">
-            <div>
-              <h2 class="learning-project-title" id="project-title">Project: Diabetes Data Analysis</h2>
-              <p>
-                An educational machine-learning project with an initial set of 100,000 records.
-                Explore the data, compare two models and see how their estimates change with different
-                input values.
-              </p>
-            </div>
-            <a class="button button-light" href="projects/diabetes/"
-              >Open the project <span aria-hidden="true">→</span></a
-            >
+      <section class="projects wrap section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FEATURED PROJECT</p>
+            <h2 id="projects-title">Putting knowledge into practice.</h2>
           </div>
+          <p>
+            Applying programming, data analysis and machine learning to an interactive software
+            project.
+          </p>
         </div>
+        <article class="project-feature" aria-labelledby="project-title">
+          <figure class="project-shot">
+            <img
+              src="images/diabetes-models-en.webp"
+              width="1160"
+              height="790"
+              loading="lazy"
+              decoding="async"
+              alt="The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices."
+            />
+          </figure>
+          <div class="project-summary">
+            <p class="project-category">MACHINE LEARNING &amp; DATA ANALYSIS</p>
+            <h3 id="project-title">Diabetes Data Analysis</h3>
+            <p class="project-description">
+              An end-to-end educational machine learning project, from data preparation and model
+              training to an interactive, browser-based application. Originally developed as a
+              desktop application for a Gatehouse Awards qualification and later rebuilt for the web.
+            </p>
+            <ul class="project-tags" role="list">
+              <li>Python</li>
+              <li>Pandas</li>
+              <li>NumPy</li>
+              <li>scikit-learn</li>
+              <li>JavaScript</li>
+              <li>D3.js</li>
+              <li>Observable Plot</li>
+            </ul>
+            <div class="project-actions">
+              <a class="button" href="projects/diabetes/"
+                >Explore project <span aria-hidden="true">→</span></a
+              ><a
+                class="button button-light"
+                href="https://github.com/MrTsak/AI-Data-Analytics"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View source<span class="sr-only"> (opens in a new tab)</span></a
+              >
+            </div>
+          </div>
+          <div class="project-details">
+            <ul class="project-features" role="list">
+              <li>Data preprocessing and exploratory statistical analysis.</li>
+              <li>K-means clustering and comparison of Random Forest and Logistic Regression models.</li>
+              <li>Interactive data visualisations and model predictions calculated locally in the browser.</li>
+              <li>Automated testing and validation of consistency between Python and JavaScript model predictions.</li>
+            </ul>
+            <dl class="project-metrics">
+              <div><dt>Cleaned records</dt><dd>96,128</dd></div>
+              <div><dt>Best test-set ROC-AUC</dt><dd>0.963</dd></div>
+              <div><dt>Predictive models</dt><dd>2</dd></div>
+            </dl>
+            <p class="project-disclaimer">
+              Educational project. Not intended for medical use or diagnosis.
+            </p>
+          </div>
+        </article>
       </section>
       <section class="contact wrap section" id="contact" aria-labelledby="contact-title">
         <p class="eyebrow">KEEP THE CONVERSATION GOING</p>
