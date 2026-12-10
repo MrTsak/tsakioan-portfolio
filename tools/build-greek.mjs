@@ -13,12 +13,16 @@
 //
 // Edit the English pages and the Greek text, then run this script. Do not edit the generated
 // el/ pages by hand.
+//
+// Each generated page gets its own Content Security Policy from tools/csp.mjs, with the hashes of
+// the inline scripts and styles left on that page (for example, without the English redirect).
 // Needs Node.js 18 or newer and nothing else.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { withPolicy } from "./csp.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -211,6 +215,13 @@ function build(file, translateBody) {
   // 8. Elements emptied by a deliberately empty translation are removed.
   if (file === "index.html") {
     html = html.replace(/\s*<p class="eyebrow"><\/p>/g, "").replace(/\s*<em><\/em>/g, "");
+  }
+
+  // 9. The page's Content Security Policy, with the hashes of what is left on the Greek page.
+  try {
+    html = withPolicy(html, file);
+  } catch (e) {
+    fail(e.message);
   }
 
   const outFile = join(root, "el", file);
