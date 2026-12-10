@@ -120,6 +120,194 @@ nav a {
   background: var(--accent);
   border-radius: 100%;
 }
+/* Homepage header: stays at the top while scrolling, marks the section being read, and becomes
+   an expandable menu at 1100px and below (nav.js). The privacy and 404 pages keep their own
+   static header. */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+}
+html:has(.site-bar) {
+  scroll-padding-top: calc(var(--header-h, 115px) + 24px);
+}
+.site-bar #site-nav a {
+  position: relative;
+  white-space: nowrap;
+}
+.site-bar #site-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+/* The contact link ends with a dot; the line sits under its words only. */
+.site-bar #site-nav a:has(.link-dot)[aria-current]::after {
+  right: 20px;
+}
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid #526b87;
+  border-radius: 6px;
+  color: var(--ink);
+  font: 500 0.875rem var(--font);
+  cursor: pointer;
+}
+.menu-toggle[hidden] {
+  display: none;
+}
+.menu-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.menu-icon {
+  position: relative;
+}
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.menu-icon::before {
+  top: -5px;
+}
+.menu-icon::after {
+  top: 5px;
+}
+.menu-open .menu-icon {
+  background: transparent;
+}
+.menu-open .menu-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.menu-open .menu-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+/* Seven links: the Greek labels need about 1,040px of row at 38px gaps, so the gaps narrow to
+   28px below 1280px, and at 1100px and below the links move into the menu. */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .site-bar #site-nav {
+    gap: 28px;
+  }
+}
+@media (max-width: 1100px) {
+  html:has(.site-bar) {
+    scroll-padding-top: calc(var(--header-h, 115px) + 16px);
+  }
+  /* Without nav.js there is no menu: the links wrap onto their own row, and the taller header
+     scrolls away with the page instead of staying on screen. */
+  .site-bar:not(.has-menu) {
+    position: static;
+  }
+  .site-bar:not(.has-menu) .site-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0;
+  }
+  .site-bar:not(.has-menu) .wordmark {
+    margin-right: auto;
+  }
+  .site-bar:not(.has-menu) #site-nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  .site-bar.has-menu .language-toggle {
+    margin-left: 12px;
+  }
+  .site-bar.has-menu #site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 6px 32px 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 30px rgba(5, 10, 20, 0.45);
+    font-size: 1rem;
+  }
+  .site-bar.menu-open #site-nav {
+    display: flex;
+  }
+  .site-bar.has-menu #site-nav a {
+    display: flex;
+    min-height: 48px;
+    padding: 0 12px;
+    border-bottom: 1px solid #1d2c42;
+  }
+  .site-bar.has-menu #site-nav a:last-child {
+    border-bottom: 0;
+  }
+  .site-bar.has-menu #site-nav a:focus-visible {
+    outline-offset: -3px;
+  }
+  .site-bar.has-menu #site-nav a[aria-current]::after,
+  .site-bar.has-menu #site-nav a:has(.link-dot)[aria-current]::after {
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+}
+@media (max-width: 720px) {
+  .site-bar.has-menu .site-header {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .site-bar.has-menu #site-nav {
+    padding: 4px 20px 14px;
+  }
+}
+@media (max-width: 360px) {
+  .site-bar.has-menu .menu-toggle {
+    padding: 10px 9px;
+    gap: 7px;
+  }
+  .site-bar.has-menu .language-toggle {
+    margin-left: 6px;
+    padding: 10px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle {
+    transition: none;
+  }
+}
 .hero {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -1031,7 +1219,7 @@ footer .wordmark {
   padding: 12px;
   background: var(--accent);
   color: #111;
-  z-index: 5;
+  z-index: 30;
 }
 .skip:focus {
   top: 10px;

@@ -35,7 +35,7 @@
     <link rel="icon" href="../favicon.svg?v=20261124a" type="image/svg+xml" />
     <link rel="preload" href="../fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../style.css?v=20261210c" />
+    <link rel="stylesheet" href="../style.css?v=20261210d" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,15 +90,21 @@
   </head>
   <body>
     <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
-    <header class="site-header wrap">
-      <a class="wordmark" href="#" aria-label="Tsakioan — Αρχική"
-        >tsakioan<span aria-hidden="true">✳</span></a
-      >
-      <nav aria-label="Κύρια πλοήγηση">
-        <a href="#about">Σχετικά με εμένα</a><a href="#experience">Εμπειρία</a><a href="#tools">Εργαλεία</a
-        ><a href="#contact">Επικοινωνία <span class="link-dot" aria-hidden="true"></span></a>
-      </nav>
-      <a class="language-toggle" href="../" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+    <header class="site-bar">
+      <div class="site-header wrap">
+        <a class="wordmark" href="#" aria-label="Tsakioan — Αρχική"
+          >tsakioan<span aria-hidden="true">✳</span></a
+        >
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="menu-icon" aria-hidden="true"></span>Μενού
+        </button>
+        <nav id="site-nav" aria-label="Κύρια πλοήγηση">
+          <a href="#about">Σχετικά με εμένα</a><a href="#experience">Εμπειρία</a><a href="#skills">Δεξιότητες</a
+          ><a href="#education">Εκπαίδευση</a><a href="#projects">Έργα</a><a href="#tools">Εργαλεία</a
+          ><a href="#contact">Επικοινωνία <span class="link-dot" aria-hidden="true"></span></a>
+        </nav>
+        <a class="language-toggle" href="../" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      </div>
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
@@ -764,8 +770,9 @@
       ><span>© 2026 <span class="footer-name">Ιωάννης Τσακαλίδης</span></span><a href="privacy.html">Πολιτική απορρήτου</a
       ><a href="#main">Επιστροφή στην αρχή</a>
     </footer>
-    <script src="../translations.js?v=20261124a" defer></script>
-    <script src="../language.js?v=20261124a" defer></script>
+    <script src="../translations.js?v=20261210a" defer></script>
+    <script src="../language.js?v=20261210a" defer></script>
     <script src="../board.js?v=20261124a" defer></script>
+    <script src="../nav.js?v=20261210a" defer></script>
   </body>
 </html>
