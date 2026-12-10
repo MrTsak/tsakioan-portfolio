@@ -27,43 +27,57 @@
       "Επίλεξε ένα εξάρτημα για να δεις περισσότερα για τη δουλειά μου. Με τον διακόπτη μπορείς να ανάψεις ή να σβήσεις την πλακέτα.",
     "My background spans networks and hardware support, and I’m studying Artificial Intelligence. Enable JavaScript to explore the board.":
       "Έχω εμπειρία σε δίκτυα και τεχνική υποστήριξη εξοπλισμού και σπουδάζω Τεχνητή Νοημοσύνη. Ενεργοποίησε τη JavaScript για να εξερευνήσεις την πλακέτα.",
-    "CONTRACT ROLE": "ΠΡΟΗΓΟΥΜΕΝΗ ΘΕΣΗ",
     "IT Specialist": "Τεχνικός Πληροφορικής",
-    "Larissa, Greece · April–July 2025": "Λάρισα, Ελλάδα · Απρίλιος–Ιούλιος 2025",
-    "Provided onsite and remote support for computers, printers and networks, including troubleshooting, maintenance and software setup.":
-      "Παρείχα τεχνική υποστήριξη για υπολογιστές, εκτυπωτές και δίκτυα, στον χώρο του πελάτη και εξ αποστάσεως. Αντιμετώπιζα βλάβες και αναλάμβανα εργασίες συντήρησης και εγκατάστασης λογισμικού.",
-    "Installed and terminated UTP and RJ-45 network cabling and configured small-office systems.":
-      "Εγκαθιστούσα καλωδίωση UTP, πραγματοποιούσα τερματισμούς RJ-45 και ρύθμιζα συστήματα για μικρά γραφεία.",
-    "Assisted with equipment preparation and installation for public-sector projects, including Syzefxis II.":
-      "Συμμετείχα στην προετοιμασία και εγκατάσταση εξοπλισμού για έργα του Δημοσίου, όπως το ΣΥΖΕΥΞΙΣ II.",
     "IT support": "Τεχνική υποστήριξη",
     "Syzefxis II": "ΣΥΖΕΥΞΙΣ II",
+    // Professional experience
+    "Technical Services": "Τεχνικός Υποστήριξης",
+    Representative: "και Επισκευών",
+    "Larissa, Greece · July 2025 – Present": "Λάρισα, Ελλάδα · Ιούλιος 2025 – Σήμερα",
+    "Independently manage on-site, workshop and remote technical support for Xerox and Lexmark printers and multifunction devices.":
+      "Αυτόνομη διαχείριση περιστατικών τεχνικής υποστήριξης για εκτυπωτές και πολυμηχανήματα Xerox και Lexmark, στον χώρο του πελάτη, στο εργαστήριο και εξ αποστάσεως.",
+    "Perform advanced fault diagnostics, hardware repairs, component replacements, firmware updates and functional testing.":
+      "Διάγνωση σύνθετων βλαβών, επισκευές εξοπλισμού, αντικατάσταση εξαρτημάτων, αναβαθμίσεις firmware και έλεγχος καλής λειτουργίας.",
+    "Configure network printing, scan-to-email, SMB and FTP services within customer IT environments.":
+      "Παραμετροποίηση δικτυακής εκτύπωσης, σάρωσης προς email και υπηρεσιών SMB και FTP στις υποδομές πληροφορικής των πελατών.",
+    "Use Xerox CentreWare Web (XCW) and Xerox Device Agent (XDA) for device management and remote monitoring, ProLibro for technical diagnostics and service documentation, and AnyDesk for remote technical support.":
+      "Χρήση των Xerox CentreWare Web (XCW) και Xerox Device Agent (XDA) για τη διαχείριση και απομακρυσμένη παρακολούθηση εξοπλισμού, του ProLibro για τη διάγνωση βλαβών και την πρόσβαση σε τεχνικά εγχειρίδια, καθώς και του AnyDesk για απομακρυσμένη τεχνική υποστήριξη.",
+    "Install and configure drivers, operating systems and applications, resolving hardware, software and network connectivity issues.":
+      "Εγκατάσταση και παραμετροποίηση προγραμμάτων οδήγησης, λειτουργικών συστημάτων και εφαρμογών, καθώς και αντιμετώπιση προβλημάτων υλικού, λογισμικού και δικτυακής συνδεσιμότητας.",
+    "Hold official Xerox and Lexmark technical training certificates covering multiple equipment models.":
+      "Κάτοχος επίσημων πιστοποιητικών τεχνικής εκπαίδευσης Xerox και Lexmark για πολλαπλά μοντέλα εξοπλισμού.",
+    "CONTRACT ROLE": "ΣΥΜΒΑΣΗ ΕΡΓΑΣΙΑΣ",
+    "Larissa, Greece · April 2025 – July 2025": "Λάρισα, Ελλάδα · Απρίλιος 2025 – Ιούλιος 2025",
+    "Provided on-site and remote IT support, troubleshooting hardware, software, printers and network connectivity issues.":
+      "Παροχή επιτόπιας και απομακρυσμένης τεχνικής υποστήριξης για προβλήματα υλικού, λογισμικού, εκτυπωτών και δικτυακής συνδεσιμότητας.",
+    "Worked with Windows Server and Active Directory environments, and installed and configured routers, switches, wireless access points and firewalls.":
+      "Εργασία σε περιβάλλοντα Windows Server και Active Directory, καθώς και εγκατάσταση και παραμετροποίηση routers, switches, ασύρματων σημείων πρόσβασης και firewalls.",
+    "Performed computer assembly, hardware upgrades, repairs and preventive maintenance.":
+      "Συναρμολόγηση υπολογιστών, αναβαθμίσεις υλικού, επισκευές και προληπτική συντήρηση εξοπλισμού.",
+    "Installed, configured and deployed Windows operating systems and applications.":
+      "Εγκατάσταση και παραμετροποίηση λειτουργικών συστημάτων Windows και εφαρμογών.",
+    "Installed network infrastructure and structured cabling, including UTP cables and RJ45 termination, and contributed to equipment preparation, configuration and installation for the public-sector Syzefxis II project.":
+      "Εγκατάσταση δικτυακών υποδομών και δομημένης καλωδίωσης με καλώδια UTP και βύσματα RJ45, καθώς και συμμετοχή στην προετοιμασία, παραμετροποίηση και εγκατάσταση εξοπλισμού στο πλαίσιο του έργου ΣΥΖΕΥΞΙΣ ΙΙ για τον δημόσιο τομέα.",
+    "Computer & Network Technician Intern": "Τεχνικός Υπολογιστών και Δικτύων — Πρακτική Άσκηση",
+    "Larissa, Greece · November 2022 – August 2023":
+      "Λάρισα, Ελλάδα · Νοέμβριος 2022 – Αύγουστος 2023",
+    "Provided daily IT support to public-sector employees across multiple departments, resolving hardware and software issues.":
+      "Καθημερινή παροχή τεχνικής υποστήριξης σε υπαλλήλους διαφορετικών τμημάτων της Περιφέρειας, με αντιμετώπιση προβλημάτων υλικού και λογισμικού.",
+    "Performed equipment maintenance and repairs, and installed and configured Windows, applications, printers and peripheral devices.":
+      "Συντήρηση και επισκευή εξοπλισμού, εγκατάσταση και παραμετροποίηση Windows, εφαρμογών, εκτυπωτών και περιφερειακών συσκευών.",
+    "Assisted with network troubleshooting and cabling, and maintained IT equipment inventory and technical documentation.":
+      "Συμμετοχή στην αντιμετώπιση δικτυακών προβλημάτων και σε εργασίες καλωδίωσης, καθώς και καταγραφή εξοπλισμού πληροφορικής και τήρηση τεχνικής τεκμηρίωσης.",
+    "Prepared technical reports and proposed improvements to existing hardware and network infrastructure.":
+      "Σύνταξη τεχνικών αναφορών και υποβολή προτάσεων για τη βελτίωση του εξοπλισμού και των υφιστάμενων δικτυακών υποδομών.",
     INTERNSHIP: "ΠΡΑΚΤΙΚΗ ΑΣΚΗΣΗ",
-    "Computer & Network Technician Intern": "Τεχνικός Υπολογιστών και Δικτύων — Πρακτική άσκηση",
     "Region of Thessaly": "Περιφέρεια Θεσσαλίας",
-    "Larissa, Greece · November 2022–August 2023": "Λάρισα, Ελλάδα · Νοέμβριος 2022–Αύγουστος 2023",
-    "Supported daily IT operations across departments and helped employees resolve computer and software issues.":
-      "Υποστήριζα τους υπαλλήλους διαφόρων τμημάτων σε προβλήματα με υπολογιστές και λογισμικό και βοηθούσα στην καθημερινή λειτουργία του εξοπλισμού.",
-    "Created reports and proposed improvements to local network and hardware infrastructure.":
-      "Συνέτασσα αναφορές και πρότεινα βελτιώσεις για το τοπικό δίκτυο και τον εξοπλισμό.",
     "User support": "Υποστήριξη χρηστών",
     "Hardware & networks": "Εξοπλισμός & δίκτυα",
-    "Install, maintain and repair Xerox and Lexmark printers and multifunction devices onsite, in the workshop and remotely.":
-      "Εγκαθιστώ, συντηρώ και επισκευάζω εκτυπωτές και πολυμηχανήματα Xerox και Lexmark, στον χώρο του πελάτη και στο εργαστήριο. Παρέχω επίσης απομακρυσμένη τεχνική υποστήριξη.",
-    "Diagnose faults, repair or replace components, then reassemble, configure and test equipment.":
-      "Εντοπίζω βλάβες, επισκευάζω ή αντικαθιστώ εξαρτήματα και ελέγχω τη σωστή λειτουργία του εξοπλισμού μετά την επισκευή.",
-    "Install drivers, operating systems and applications, and follow up on repairs to check reliability.":
-      "Εγκαθιστώ προγράμματα οδήγησης, λειτουργικά συστήματα και εφαρμογές και παρακολουθώ την πορεία των επισκευών.",
     "Computer and network technician with practical experience in IT support, networking and hardware diagnostics. Currently pursuing a BSc (Hons) in Computing (Artificial Intelligence), exploring how programming and automation can solve real-world technical problems.":
       "Τεχνικός υπολογιστών και δικτύων με πρακτική εμπειρία στην τεχνική υποστήριξη, στα δίκτυα και στη διάγνωση βλαβών εξοπλισμού. Παράλληλα, σπουδάζω στο πρόγραμμα BSc (Hons) Computing με κατεύθυνση την Τεχνητή Νοημοσύνη και εξερευνώ πώς ο προγραμματισμός και οι αυτοματισμοί μπορούν να λύνουν πραγματικά τεχνικά προβλήματα.",
     "Building towards": "με στόχο πιο",
     "smarter systems.": "έξυπνα συστήματα.",
     "CURRENT ROLE": "ΤΩΡΙΝΗ ΘΕΣΗ",
-    "Technical Services": "Εκπρόσωπος",
-    Representative: "Τεχνικών Υπηρεσιών",
-    "Larissa, Greece · July 2025–Present": "Λάρισα, Ελλάδα · Ιούλιος 2025–Σήμερα",
-    "Completed official service training from Xerox and Lexmark, covering multiple printer and multifunction models.":
-      "Έχω ολοκληρώσει επίσημη τεχνική εκπαίδευση από τη Xerox και τη Lexmark για τη συντήρηση και επισκευή διαφορετικών μοντέλων εκτυπωτών και πολυμηχανημάτων.",
     "Diagnostics & repair": "Διάγνωση & επισκευή",
     "Onsite & remote support": "Επιτόπια & απομακρυσμένη υποστήριξη",
     "Skip to content": "Μετάβαση στο περιεχόμενο",
