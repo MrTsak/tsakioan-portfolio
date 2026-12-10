@@ -15,7 +15,11 @@
     try {
       localStorage.setItem("tsakioan-language", language === "el" ? "en" : "el");
     } catch {}
-    // Stay on the same section after switching.
-    toggle.href = toggle.getAttribute("href").split("#")[0] + location.hash;
+    // Stay on the same section after switching. On the homepage that is the section being read
+    // (marked by nav.js), or none at the top of the page; elsewhere it is the address's #anchor.
+    const nav = document.getElementById("site-nav");
+    const current = nav && nav.querySelector("a[aria-current]");
+    const hash = nav ? (current ? current.hash : "") : location.hash;
+    toggle.href = toggle.getAttribute("href").split("#")[0] + hash;
   });
 })();

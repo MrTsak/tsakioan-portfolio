@@ -57,7 +57,7 @@
     "Installed, configured and deployed Windows operating systems and applications.":
       "Εγκατάσταση και παραμετροποίηση λειτουργικών συστημάτων Windows και εφαρμογών.",
     "Installed network infrastructure and structured cabling, including UTP cables and RJ45 termination, and contributed to equipment preparation, configuration and installation for the public-sector Syzefxis II project.":
-      "Εγκατάσταση δικτυακών υποδομών και δομημένης καλωδίωσης με καλώδια UTP και βύσματα RJ45, καθώς και συμμετοχή στην προετοιμασία, παραμετροποίηση και εγκατάσταση εξοπλισμού στο πλαίσιο του έργου ΣΥΖΕΥΞΙΣ ΙΙ για τον δημόσιο τομέα.",
+      "Εγκατάσταση δικτυακών υποδομών και δομημένης καλωδίωσης με καλώδια UTP και βύσματα RJ45, καθώς και συμμετοχή στην προετοιμασία, παραμετροποίηση και εγκατάσταση εξοπλισμού στο πλαίσιο του έργου ΣΥΖΕΥΞΙΣ II για τον δημόσιο τομέα.",
     "Computer & Network Technician Intern": "Τεχνικός Υπολογιστών και Δικτύων — Πρακτική Άσκηση",
     "Larissa, Greece · November 2022 – August 2023":
       "Λάρισα, Ελλάδα · Νοέμβριος 2022 – Αύγουστος 2023",
@@ -79,12 +79,16 @@
     "smarter systems.": "έξυπνα συστήματα.",
     "CURRENT ROLE": "ΤΩΡΙΝΗ ΘΕΣΗ",
     "Diagnostics & repair": "Διάγνωση & επισκευή",
-    "Onsite & remote support": "Επιτόπια & απομακρυσμένη υποστήριξη",
+    "On-site & remote support": "Επιτόπια & απομακρυσμένη υποστήριξη",
     "Skip to content": "Μετάβαση στο περιεχόμενο",
-    About: "Σχετικά με εμένα",
+    About: "Σχετικά",
     Experience: "Εμπειρία",
     Tools: "Εργαλεία",
     "Let’s connect": "Επικοινωνία",
+    Skills: "Δεξιότητες",
+    Education: "Εκπαίδευση",
+    Projects: "Έργα",
+    Menu: "Μενού",
     "IOANNIS TSAKALIDIS": "ΙΩΑΝΝΗΣ ΤΣΑΚΑΛΙΔΗΣ",
     "LARISSA, GREECE": "ΛΑΡΙΣΑ, ΕΛΛΑΔΑ",
     "Hands-on IT.": "Τεχνική εμπειρία,",
@@ -281,7 +285,7 @@
     "Main navigation": "Κύρια πλοήγηση",
     "Interactive circuit board": "Διαδραστική πλακέτα",
     "Circuit board power": "Τροφοδοσία πλακέτας",
-    "Technical support skills": "Εμπειρία στην τεχνική υποστήριξη",
+    "Technologies and skills used": "Τεχνολογίες και δεξιότητες που χρησιμοποιήθηκαν",
     "Fine line sample": "Δείγμα λεπτών γραμμών",
     "Grid sample": "Δείγμα πλέγματος",
     // Technical skills. Product names (Windows Server, Python, ...) stay in English. "Structured cabling"

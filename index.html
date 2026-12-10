@@ -41,7 +41,7 @@
     <link rel="icon" href="favicon.svg?v=20261124a" type="image/svg+xml" />
     <link rel="preload" href="fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261210c" />
+    <link rel="stylesheet" href="style.css?v=20261210d" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -96,17 +96,23 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header wrap">
-      <a class="wordmark" href="#" aria-label="Tsakioan home"
-        >tsakioan<span aria-hidden="true">✳</span></a
-      >
-      <nav aria-label="Main navigation">
-        <a href="#about">About</a><a href="#experience">Experience</a><a href="#tools">Tools</a
-        ><a href="#contact">Let’s connect <span class="link-dot" aria-hidden="true"></span></a>
-      </nav>
-      <a class="language-toggle" href="el/" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά"
-        >Ελληνικά</a
-      >
+    <header class="site-bar">
+      <div class="site-header wrap">
+        <a class="wordmark" href="#" aria-label="Tsakioan home"
+          >tsakioan<span aria-hidden="true">✳</span></a
+        >
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+          <span class="menu-icon" aria-hidden="true"></span>Menu
+        </button>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a
+          ><a href="#tools">Tools</a><a href="#education">Education</a><a href="#projects">Projects</a
+          ><a href="#contact">Let’s connect <span class="link-dot" aria-hidden="true"></span></a>
+        </nav>
+        <a class="language-toggle" href="el/" hreflang="el" lang="el" aria-label="Αλλαγή σε Ελληνικά"
+          >Ελληνικά</a
+        >
+      </div>
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
@@ -380,10 +386,10 @@
                     equipment models.
                   </li>
                 </ul>
-                <ul class="tags" aria-label="Technical support skills">
+                <ul class="tags" aria-label="Technologies and skills used">
                   <li>Xerox & Lexmark</li>
                   <li>Diagnostics & repair</li>
-                  <li>Onsite & remote support</li>
+                  <li>On-site & remote support</li>
                 </ul>
               </div>
             </article>
@@ -420,7 +426,7 @@
                     installation for the public-sector Syzefxis II project.
                   </li>
                 </ul>
-                <ul class="tags">
+                <ul class="tags" aria-label="Technologies and skills used">
                   <li>Structured cabling</li>
                   <li>IT support</li>
                   <li>Syzefxis II</li>
@@ -456,7 +462,7 @@
                     network infrastructure.
                   </li>
                 </ul>
-                <ul class="tags">
+                <ul class="tags" aria-label="Technologies and skills used">
                   <li>User support</li>
                   <li>Hardware & networks</li>
                 </ul>
@@ -562,7 +568,7 @@
               <ul class="skill-list" role="list">
                 <li>Pandas &amp; NumPy</li>
                 <li>Matplotlib</li>
-                <li>Scikit-learn</li>
+                <li>scikit-learn</li>
                 <li>Machine learning</li>
                 <li>Data preprocessing</li>
                 <li>Statistical analysis</li>
@@ -804,7 +810,8 @@
       ><span>© 2026 <span class="footer-name">Ioannis Tsakalidis</span></span><a href="privacy.html">Privacy policy</a
       ><a href="#main">Back to top</a>
     </footer>
-    <script src="language.js?v=20261124a" defer></script>
+    <script src="language.js?v=20261210a" defer></script>
     <script src="board.js?v=20261124a" defer></script>
+    <script src="nav.js?v=20261210a" defer></script>
   </body>
 </html>
