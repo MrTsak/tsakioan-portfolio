@@ -166,7 +166,7 @@ Nothing checks automatically that this copy is up to date, so repeat the compari
 
 `cv-en.pdf` and `cv-el.pdf` are the CV downloads on the English and Greek homepages. They are one-page public copies of the owner's CVs, kept as Word documents outside this repository. The phone number and personal email address are replaced by info@tsakioan.com.
 
-The current PDFs were converted from the Word documents with LibreOffice and embed the Inter font, which LibreOffice substitutes for Word's Aptos font. A PDF exported from Word itself keeps Aptos instead. Either is fine; check that the PDF stays on one page, and use `pdffonts` to see which fonts it embeds.
+The current PDFs were converted from the Word documents with LibreOffice and embed the Carlito font, which LibreOffice substitutes for Word's Calibri font (the two have identical character widths). A PDF exported from Word itself embeds Calibri instead. Either is fine; check that the PDF stays on one page, and use `pdffonts` to see which fonts it embeds.
 
 To update a CV:
 
@@ -174,7 +174,7 @@ To update a CV:
 2. Export it as PDF.
 3. Check it has no phone number or personal email address.
 4. Save it as `cv-en.pdf` or `cv-el.pdf`.
-5. Change its version tag on the homepage as described in [Cache-busting](#cache-busting), then rebuild the Greek pages.
+5. The CV links on the homepages have no version tag, so visitors may see the previous CV for up to 10 minutes (see [Cache-busting](#cache-busting)). If you add a tag, add it to both links on `index.html`, update the CV links that `tools/build-greek.mjs` and `tests/navigation.test.mjs` look for, then rebuild the Greek pages.
 
 ## Page not found
 
