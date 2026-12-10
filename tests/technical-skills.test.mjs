@@ -131,6 +131,16 @@ for (const lang of ['en', 'el']) {
       for (const skill of ['Python', 'JavaScript', 'Docker', 'VMware', 'Hyper-V'])
         assert.ok(!got.groups[0][1].some(([, items]) => items.includes(skill)), `${skill} is not listed under professional experience`);
       assert.deepEqual(got.headings, ['H2', 'H3', 'H4', 'H4', 'H4', 'H4', 'H3', 'H4', 'H4', 'H4', 'H4'], 'h2 > h3 group > h4 card');
+      // Regression test for section-scoped keys: "#skills Xerox & Lexmark" translates only the
+      // skills card; the Experience tag with the same English text stays in English.
+      if (lang === 'el') {
+        const xerox = await page.evaluate(() => {
+          const find = (sel) => [...document.querySelectorAll(sel)].map((li) => li.textContent.trim()).filter((t) => t.includes('Lexmark'));
+          return { card: find('#skills .skill-list li'), tag: find('#experience .tags li') };
+        });
+        assert.deepEqual(xerox.card, ['Xerox και Lexmark'], 'Greek skills card reads "Xerox και Lexmark"');
+        assert.deepEqual(xerox.tag, ['Xerox & Lexmark'], 'Greek Experience tag still reads "Xerox & Lexmark"');
+      }
       assert.ok(got.iconsHidden, 'decorative icons are hidden from assistive technologies');
       assert.equal(got.interactive, 0, 'cards are informational, not interactive');
       for (const [width, columns] of Object.entries(COLUMNS)) {
