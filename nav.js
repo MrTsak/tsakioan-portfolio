@@ -8,18 +8,13 @@
   if (!bar || !nav || !button) return;
   const root = document.documentElement;
   const links = [...nav.querySelectorAll('a[href^="#"]')];
-  // In page order: the links list Tools after Projects, but on the page it comes before Education.
+  // Sorted into page order, so the mark stays right even if the links are ever reordered.
   const sections = links
     .map((link) => document.getElementById(link.hash.slice(1)))
     .filter(Boolean)
     .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
   // Same width as the max-width media query in style.css that switches to the menu.
   const narrow = matchMedia("(max-width: 1100px)");
-
-  // Anchor links scroll to just below the header (style.css uses --header-h for scroll-padding).
-  const setHeight = () => root.style.setProperty("--header-h", `${Math.round(bar.offsetHeight)}px`);
-  setHeight();
-  if ("ResizeObserver" in window) new ResizeObserver(setHeight).observe(bar);
 
   // Active section: the last section whose top has passed a line a quarter of the way down the
   // visible area below the header; at the very bottom of the page, the last section.
@@ -57,9 +52,33 @@
   };
   setMode();
   narrow.addEventListener("change", setMode);
+
+  // Anchor links scroll to just below the header (style.css uses --header-h for scroll-padding).
+  // Measured after setMode, so that on narrow screens it is the compact menu bar, not the taller
+  // no-JavaScript header, that sets the offset when the browser scrolls to a link like #skills.
+  const setHeight = () => root.style.setProperty("--header-h", `${Math.round(bar.offsetHeight)}px`);
+  setHeight();
+  if ("ResizeObserver" in window) new ResizeObserver(setHeight).observe(bar);
+
+  // Smooth scrolling starts only once the page has loaded (see style.css). Until then the browser
+  // jumps straight to a section named in the address and keeps it in place while fonts and
+  // images settle; a smooth jump would set off from a position the page has since moved away from.
+  const smooth = () => root.classList.add("nav-ready");
+  if (document.readyState === "complete") smooth();
+  else addEventListener("load", smooth, { once: true });
+
   button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setOpen(false);
+    const link = event.target.closest("a");
+    if (!link) return;
+    // The menu closes and hides the chosen link, so keyboard focus moves to the section it
+    // leads to instead of being lost; the next Tab continues from there.
+    const target = bar.classList.contains("has-menu") && document.getElementById(link.hash.slice(1));
+    setOpen(false);
+    if (target) {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {

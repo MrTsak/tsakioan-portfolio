@@ -132,6 +132,15 @@ nav a {
 html:has(.site-bar) {
   scroll-padding-top: calc(var(--header-h, 115px) + 24px);
 }
+/* The homepage scrolls smoothly only after it has loaded (nav.js adds .nav-ready), so a link that
+   opens straight at a section lands, and stays, just below the header while the page settles. */
+html:has(.site-bar):not(.nav-ready) {
+  scroll-behavior: auto;
+}
+/* Choosing a link in the narrow-screen menu moves focus to its section (see nav.js). */
+.site-bar ~ main section[tabindex="-1"]:focus {
+  outline: none;
+}
 .site-bar #site-nav a {
   position: relative;
   white-space: nowrap;
@@ -258,12 +267,18 @@ html:has(.site-bar) {
     border-bottom: 1px solid var(--line);
     box-shadow: 0 18px 30px rgba(5, 10, 20, 0.45);
     font-size: 1rem;
+    /* On short screens and phones held sideways the open menu scrolls inside itself. */
+    max-height: calc(100vh - var(--header-h, 85px));
+    max-height: calc(100dvh - var(--header-h, 85px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .site-bar.menu-open #site-nav {
     display: flex;
   }
   .site-bar.has-menu #site-nav a {
     display: flex;
+    flex-shrink: 0;
     min-height: 48px;
     padding: 0 12px;
     border-bottom: 1px solid #1d2c42;

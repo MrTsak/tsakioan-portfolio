@@ -1,6 +1,7 @@
 // Homepage navigation: the seven agreed links in both languages, the active-section mark, the sticky
-// header and anchor offsets, the narrow-screen menu (keyboard, Escape, closing), language switching
-// that keeps the section being read, and the CV links.
+// header and anchor offsets (including links that open straight at a section, on fast and slow
+// loads, and back/forward), the narrow-screen menu (keyboard, Escape, closing, focus, short and
+// landscape screens), language switching that keeps the section being read, and the CV links.
 // Run: node --test tests/*.test.mjs (needs Playwright; set REQUIRE_BROWSER=1 to fail instead of skip).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -32,8 +33,8 @@ function serve() {
 }
 
 const LINKS = {
-  en: [['About', '#about'], ['Experience', '#experience'], ['Skills', '#skills'], ['Education', '#education'], ['Projects', '#projects'], ['Tools', '#tools'], ['Let’s connect', '#contact']],
-  el: [['Σχετικά με εμένα', '#about'], ['Εμπειρία', '#experience'], ['Δεξιότητες', '#skills'], ['Εκπαίδευση', '#education'], ['Έργα', '#projects'], ['Εργαλεία', '#tools'], ['Επικοινωνία', '#contact']],
+  en: [['About', '#about'], ['Experience', '#experience'], ['Skills', '#skills'], ['Tools', '#tools'], ['Education', '#education'], ['Projects', '#projects'], ['Let’s connect', '#contact']],
+  el: [['Σχετικά', '#about'], ['Εμπειρία', '#experience'], ['Δεξιότητες', '#skills'], ['Εργαλεία', '#tools'], ['Εκπαίδευση', '#education'], ['Έργα', '#projects'], ['Επικοινωνία', '#contact']],
 };
 const MENU = { en: 'Menu', el: 'Μενού' };
 const CV = { en: 'cv-en.pdf', el: 'cv-el.pdf' };
@@ -153,6 +154,7 @@ for (const lang of ['en', 'el']) {
       s = await state(page);
       assert.equal(s.menu.expanded, 'false', `${width}px: menu closes after choosing a link`);
       assert.equal(s.hash, '#education');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'education', `${width}px: focus moves to the chosen section, not lost with the hidden link`);
       assert.deepEqual(s.current, ['#education:location'], `${width}px: Education marked`);
       assert.ok(await headingClearance(page, 'education') >= 0, `${width}px: heading not hidden under the header`);
       // Opening the menu does not move the page, and a click outside closes it.
@@ -194,6 +196,117 @@ for (const lang of ['en', 'el']) {
     for (const [href] of cvs) assert.equal((await page.request.get(base + href.slice(1))).status(), 200, `${href} exists`);
   }));
 }
+
+// Where a section starts relative to the scroll padding below the header, once the page is still.
+// (0 means it sits exactly where the browser puts an anchor target; the last sections can't scroll
+// that far up, so at the bottom of the page any position is right.)
+async function settledOffset(page, id) {
+  await page.evaluate(() => document.fonts.ready);
+  let last = -1;
+  for (let i = 0; i < 30; i++) {
+    await page.waitForTimeout(250);
+    const y = await page.evaluate(() => scrollY);
+    if (y === last) break;
+    last = y;
+  }
+  return page.evaluate((id) => {
+    const root = document.documentElement;
+    const atEnd = Math.abs(scrollY - (root.scrollHeight - innerHeight)) < 2;
+    const offset = document.getElementById(id).getBoundingClientRect().top - parseFloat(getComputedStyle(root).scrollPaddingTop);
+    return { offset: atEnd ? 0 : Math.round(offset) + 0, current: document.querySelector('#site-nav a[aria-current]')?.getAttribute('href') };
+  }, id);
+}
+
+for (const lang of ['en', 'el']) {
+  // Smooth scrolling is left on (no reduced-motion preference), as most visitors have it. Each width
+  // gets a new browser context, so the first section loads with an empty cache and the rest with a
+  // warm one; a second pass delays fonts, images, styles and scripts as a slow connection would.
+  test(`links that open at a section land just below the header (${lang})`, { skip: !chromium && 'playwright not installed', timeout: 240000 }, async () => {
+    const server = await serve();
+    const browser = await chromium.launch();
+    const base = `http://localhost:${server.address().port}/${path(lang)}`;
+    try {
+      for (const slow of [false, true]) {
+        for (const width of slow ? [1280, 768, 390] : Object.keys(WIDTHS).map(Number)) {
+          const context = await browser.newContext({ viewport: { width, height: width > 900 ? 800 : 844 }, reducedMotion: 'no-preference' });
+          await context.addInitScript((lang) => localStorage.setItem('tsakioan-language', lang), lang);
+          if (slow) {
+            let n = 0;
+            await context.route(/\.(woff2|webp|svg|css|js)(\?|$)/, async (route) => {
+              await new Promise((done) => setTimeout(done, 150 + (n++ % 5) * 150));
+              await route.continue();
+            });
+          }
+          const page = await context.newPage();
+          for (const [, href] of LINKS[lang]) {
+            await page.goto(base + href);
+            const { offset, current } = await settledOffset(page, href.slice(1));
+            const where = `${width}px${slow ? ', slow load' : ''}, ${href}`;
+            assert.ok(Math.abs(offset) <= 1, `${where}: section starts ${offset}px from its place below the header`);
+            assert.equal(current, href, `${where}: marked as the current section`);
+          }
+          await context.close();
+        }
+      }
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  });
+
+  test(`back and forward, and the menu on short and landscape screens (${lang})`, { skip: !chromium && 'playwright not installed', timeout: 90000 }, () => withPage(async (page, base) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(base + path(lang));
+    for (const href of ['#skills', '#projects']) {
+      const box = await page.locator(`#site-nav a[href="${href}"]`).boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      assert.equal((await settledOffset(page, href.slice(1))).offset, 0, `${href} reached from the menu`);
+    }
+    await page.goBack();
+    assert.equal(new URL(page.url()).hash, '#skills', 'Back returns to the previous section');
+    assert.deepEqual(await settledOffset(page, 'skills'), { offset: 0, current: '#skills' }, 'Back restores its position');
+    await page.goForward();
+    assert.equal(new URL(page.url()).hash, '#projects', 'Forward returns to the next section');
+    assert.deepEqual(await settledOffset(page, 'projects'), { offset: 0, current: '#projects' }, 'Forward restores its position');
+    // Short screens and phones held sideways: the open menu scrolls inside itself, so every link can
+    // be reached and is fully on screen when it has keyboard focus.
+    for (const [width, height] of [[844, 390], [667, 375], [1024, 500], [320, 480]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(base + path(lang));
+      await page.locator('.menu-toggle').focus();
+      await page.keyboard.press('Enter');
+      const menu = await page.evaluate(() => {
+        const r = document.getElementById('site-nav').getBoundingClientRect();
+        return { bottom: r.bottom, overflow: document.documentElement.scrollWidth > innerWidth };
+      });
+      assert.ok(menu.bottom <= height + 0.5, `${width}x${height}: open menu ends on screen`);
+      assert.equal(menu.overflow, false, `${width}x${height}: no horizontal overflow`);
+      for (const [, href] of LINKS[lang]) {
+        await page.keyboard.press('Tab');
+        const seen = await page.evaluate(() => {
+          const r = document.activeElement.getBoundingClientRect();
+          return [document.activeElement.getAttribute('href'), r.top >= 0 && r.bottom <= innerHeight + 0.5];
+        });
+        assert.deepEqual(seen, [href, true], `${width}x${height}: ${href} focused and fully visible`);
+      }
+      await page.keyboard.press('Enter');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'contact', `${width}x${height}: focus moves to the chosen section`);
+    }
+  }));
+}
+
+test('smooth scrolling starts after the page loads, and reduced motion turns it off', { skip: !chromium && 'playwright not installed', timeout: 30000 }, async () => {
+  const server = await serve();
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext({ reducedMotion: 'no-preference' })).newPage();
+    await page.goto(`http://localhost:${server.address().port}/`);
+    assert.deepEqual(await page.evaluate(() => [document.documentElement.classList.contains('nav-ready'), getComputedStyle(document.documentElement).scrollBehavior]), [true, 'smooth']);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
 
 test('reduced motion turns off smooth scrolling', { skip: !chromium && 'playwright not installed', timeout: 30000 }, () => withPage(async (page, base) => {
   await page.goto(base);
