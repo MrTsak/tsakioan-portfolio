@@ -1,5 +1,5 @@
 // Model predictions: builds the form and updates both models' estimates on every input.
-import { predictLR, predictRF, vectorize, riskBand, clampInput, explainLR, stepAlign } from './models.js';
+import { predictLR, predictRF, vectorize, riskBand, bandSegments, displayPercent, clampInput, explainLR, stepAlign } from './models.js';
 import { LABELS } from './charts.js';
 import { t, pick, num, modelName } from './i18n.js';
 
@@ -9,6 +9,7 @@ const UNITS_EL = { age: 'έτη', bmi: 'kg/m²', HbA1c_level: '%', blood_glucose
 const SHORT = { age: 'Age', bmi: 'BMI', HbA1c_level: 'HbA1c', blood_glucose_level: 'Blood glucose' };
 const SHORT_EL = { age: 'Ηλικία', bmi: 'BMI', HbA1c_level: 'HbA1c', blood_glucose_level: 'Γλυκόζη αίματος' };
 const BAND_VAR = { Low: '--neg', Moderate: '--mid', High: '--pos' };
+const BAND_OPACITY = { Low: 0.35, Moderate: 0.45, High: 0.45 };
 
 // Names as shown on this page: English on the English page, Greek on the Greek page.
 const shortName = (feat) => pick(SHORT[feat], SHORT_EL[feat]);
@@ -43,10 +44,10 @@ function sliderRow(feat, r, onChange) {
   return { node: el('div', { class: 'row' }, el('div', { class: 'row-head' }, label, number), range), number, range };
 }
 
-function formatProb(p) {
-  if (p >= 0.995) return '>99%';
-  if (p < 0.001) return '<0.1%';
-  return `${num(p * 100, p < 0.1 ? 1 : 0)}%`;
+// Two decimals everywhere; displayPercent keeps the shown number in the category shown.
+function formatProb(p, base) {
+  const { prefix, hundredths } = displayPercent(p, base);
+  return `${prefix}${num(hundredths / 100, 2)}%`;
 }
 
 export function setupPredictor(data) {
@@ -103,15 +104,22 @@ export function setupPredictor(data) {
     'Random Forest': el('span', { class: 'marker rf' }, 'RF'),
     'Logistic Regression': el('span', { class: 'marker lr' }, 'LR'),
   };
+  // The scale segments and their labels are sized from the same edges riskBand uses, so a marker
+  // always sits in the segment named on its card.
+  const prior = data.summary.positive_rate;
+  const segments = bandSegments(prior);
+  const width = ({ from, to }) => `width:${(to - from) * 100}%`;
   const track = el('div', { class: 'scale-track', 'aria-hidden': 'true' },
-    el('span', { style: 'width:40%;background:var(--neg);opacity:.35' }),
-    el('span', { style: 'width:30%;background:var(--mid);opacity:.45' }),
-    el('span', { style: 'width:30%;background:var(--pos);opacity:.45' }));
+    ...segments.map((s) => el('span', { 'data-band': s.band,
+      style: `${width(s)};background:var(${BAND_VAR[s.band]});opacity:${BAND_OPACITY[s.band]}` })));
   const scale = el('div', { class: 'scale', role: 'img', 'aria-label': t('Model estimate scale') },
     markers['Random Forest'], track, markers['Logistic Regression'],
-    el('div', { class: 'scale-labels' }, el('span', {}, t('Low')), el('span', {}, t('Moderate')), el('span', {}, t('High'))));
+    // Label widths come from the same segments, as custom properties read by styles.css.
+    el('div', { class: 'scale-labels', style: segments.map((s) => `--w-${s.band}:${(s.to - s.from) * 100}%`).join(';') },
+      ...segments.map((s) => el('span', { 'data-band': s.band }, t(s.band)))));
   const drivers = el('p', { class: 'drivers' });
-  result.append(readoutWrap, scale, drivers);
+  // The page's explanatory note stays after the results.
+  result.prepend(readoutWrap, scale, drivers);
 
   function patient() {
     const p = {
@@ -126,7 +134,6 @@ export function setupPredictor(data) {
 
   function render() {
     const p = patient();
-    const prior = data.summary.positive_rate;
     const probs = {
       'Random Forest': predictRF(data.model_rf, vectorize(data.model_rf.features, p)),
       'Logistic Regression': predictLR(data.model_lr, vectorize(data.model_lr.features, p)),
@@ -134,14 +141,16 @@ export function setupPredictor(data) {
     for (const [name, prob] of Object.entries(probs)) {
       const band = riskBand(prob, prior);
       const r = readouts[name];
+      r.card.dataset.band = band;
       r.card.style.setProperty('--band', `var(${BAND_VAR[band]})`);
-      r.value.textContent = formatProb(prob);
+      r.value.textContent = formatProb(prob, prior);
       r.band.textContent = pick(`${band} model estimate`, `${t(band)} εκτίμηση του μοντέλου`);
+      markers[name].dataset.band = band;
       markers[name].style.left = `${Math.min(98, Math.max(2, prob * 100))}%`;
     }
     drivers.textContent = explain(p);
     const spoken = Object.entries(probs)
-      .map(([name, prob]) => `${modelName(name)} ${formatProb(prob)}, ${pick(riskBand(prob, prior).toLowerCase(), t(riskBand(prob, prior)).toLowerCase())}`)
+      .map(([name, prob]) => `${modelName(name)} ${formatProb(prob, prior)}, ${pick(riskBand(prob, prior).toLowerCase(), t(riskBand(prob, prior)).toLowerCase())}`)
       .join('; ');
     scale.setAttribute('aria-label', `${t('Model estimate scale')}: ${spoken}`);
     announce(spoken);
