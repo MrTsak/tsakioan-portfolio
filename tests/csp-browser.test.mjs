@@ -212,8 +212,6 @@ test('every page and feature works with zero CSP violations', { skip, timeout: 6
 
 const PAGES = ['', 'network.html', 'print-test.html', 'privacy.html', 'no-such-page', 'el/', 'el/network.html', 'el/print-test.html',
   'el/privacy.html', 'el/no-such-page', 'projects/diabetes/', 'projects/diabetes/el/'];
-// Pre-existing overflow, unrelated to the policy: the Greek Diabetes page is 341px wide at 320px.
-const KNOWN_OVERFLOW = new Set(['320 projects/diabetes/el/']);
 
 test('every page loads at every width with zero CSP violations', { skip, timeout: 600000 }, async () => {
   await withBrowsers(async ({ name, page, base, errors }) => {
@@ -223,9 +221,7 @@ test('every page loads at every width with zero CSP violations', { skip, timeout
         await open(page, base + path);
         if (path.includes('diabetes')) await page.waitForSelector('.readout-value', { timeout: 15000 });
         await expectClean(page, errors, `${name} ${width}px /${path}`);
-        if (!KNOWN_OVERFLOW.has(`${width} ${path}`)) {
-          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${width}px /${path}: no horizontal scroll`);
-        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name} ${width}px /${path}: no horizontal scroll`);
       }
     }
   });

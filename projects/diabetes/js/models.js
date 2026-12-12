@@ -45,11 +45,47 @@ export function predictRF(model, x) {
   return total / model.trees.length;
 }
 
-/** Bands are relative to the dataset's base rate: Moderate from 2x, High from 5x. */
-export function riskBand(p, base = 0.088) {
-  if (p >= 5 * base) return 'High';
-  if (p >= 2 * base) return 'Moderate';
+/** The one definition of the estimate categories. They are relative to the dataset's base rate
+ *  (Moderate from 2x, High from 5x) and are not clinical risk categories. The cards, their
+ *  colours and the scale segments all derive from these multiples. */
+export const BAND_MULTIPLES = Object.freeze({ Moderate: 2, High: 5 });
+export const BANDS = Object.freeze(['Low', 'Moderate', 'High']);
+
+/** Where each category starts on the 0–1 probability scale, for a given base rate. */
+export function bandEdges(base) {
+  return { Low: 0, Moderate: BAND_MULTIPLES.Moderate * base, High: BAND_MULTIPLES.High * base };
+}
+
+/** Each category's share of the 0–1 scale: [from, to), the last one ending at 1. */
+export function bandSegments(base) {
+  const edges = bandEdges(base);
+  return BANDS.map((band, i) => ({ band, from: edges[band], to: i + 1 < BANDS.length ? edges[BANDS[i + 1]] : 1 }));
+}
+
+/** A category starts at its edge: p equal to an edge belongs to the higher category. `base` is the
+ *  dataset's positive rate (summary.json), passed in so no second copy of it lives here. */
+export function riskBand(p, base) {
+  const edges = bandEdges(base);
+  if (p >= edges.High) return 'High';
+  if (p >= edges.Moderate) return 'Moderate';
   return 'Low';
+}
+
+/** How an estimate is shown: a percentage with two decimals, as a whole number of hundredths of a
+ *  percent (`hundredths`, 1764 for 17.64%), plus '<' or '>' at the ends of the scale.
+ *  Ordinary rounding is used, except where it would put the shown value in a different category
+ *  from the estimate itself: an estimate just below an edge is then rounded down, never up to the
+ *  edge, so the number shown always belongs to the category shown. Only the text changes; the
+ *  estimate, its category and the marker position use the unrounded value. */
+export function displayPercent(p, base) {
+  if (p < 0.00005) return { prefix: '<', hundredths: 1 };
+  if (p >= 0.99995) return { prefix: '>', hundredths: 9999 };
+  const band = BANDS.indexOf(riskBand(p, base));
+  let hundredths = Math.round(p * 10000);
+  const shown = BANDS.indexOf(riskBand(hundredths / 10000, base));
+  if (shown > band) hundredths = Math.floor(p * 10000);
+  else if (shown < band) hundredths = Math.ceil(p * 10000);
+  return { prefix: '', hundredths };
 }
 
 /** Parse a typed value; empty or invalid falls back to the mean, out-of-range is clamped. */
