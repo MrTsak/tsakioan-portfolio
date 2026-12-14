@@ -228,28 +228,30 @@
       "Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.",
     "The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.":
       "Σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC και πίνακες σύγχυσης για τα μοντέλα Random Forest και λογιστικής παλινδρόμησης.",
-    "MACHINE LEARNING & DATA ANALYSIS":
+    "MACHINE LEARNING & DATA ANALYTICS":
       "ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ",
-    "Diabetes Data Analysis":
-      "Ανάλυση δεδομένων διαβήτη",
-    "An end-to-end educational machine learning project, from data preparation and model training to an interactive, browser-based application. Originally developed as a desktop application for a Gatehouse Awards qualification and later rebuilt for the web.":
-      "Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία των δεδομένων και την εκπαίδευση των μοντέλων έως τη δημιουργία μιας διαδραστικής διαδικτυακής εφαρμογής. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και στη συνέχεια μεταφέρθηκε στο διαδίκτυο.",
-    "Data preprocessing and exploratory statistical analysis.":
-      "Προεπεξεργασία δεδομένων και διερευνητική στατιστική ανάλυση.",
-    "K-means clustering and comparison of Random Forest and Logistic Regression models.":
-      "Ομαδοποίηση με τον αλγόριθμο K-means και σύγκριση των μοντέλων Random Forest και Logistic Regression.",
-    "Interactive data visualisations and model predictions calculated locally in the browser.":
-      "Διαδραστικές απεικονίσεις δεδομένων και υπολογισμός των προβλέψεων των μοντέλων τοπικά στον φυλλομετρητή.",
-    "Automated testing and validation of consistency between Python and JavaScript model predictions.":
-      "Αυτοματοποιημένοι έλεγχοι και επαλήθευση της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.",
+    "Diabetes Prediction & Data Analytics":
+      "Πρόβλεψη Διαβήτη και Ανάλυση Δεδομένων",
+    "An end-to-end educational machine learning project, covering data preparation, statistical analysis, model development and evaluation. Originally developed as a desktop application for a Gatehouse Awards qualification, it has since evolved into a bilingual interactive web application that can also run entirely offline.":
+      "Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία και τη στατιστική ανάλυση των δεδομένων έως την ανάπτυξη και αξιολόγηση μοντέλων. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και εξελίχθηκε σε μια δίγλωσση διαδραστική διαδικτυακή εφαρμογή, με δυνατότητα λειτουργίας χωρίς σύνδεση στο διαδίκτυο.",
+    "Data preprocessing, exploratory statistical analysis and K-means clustering.":
+      "Προεπεξεργασία δεδομένων, διερευνητική στατιστική ανάλυση και ομαδοποίηση με τον αλγόριθμο K-means.",
+    "Development and evaluation of Logistic Regression, Random Forest and Generalised Additive models.":
+      "Ανάπτυξη και αξιολόγηση τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο.",
+    "Interactive model comparison, sensitivity analysis and training-data coverage assessment.":
+      "Διαδραστική σύγκριση μοντέλων, ανάλυση ευαισθησίας και αξιολόγηση της κάλυψης των δεδομένων εκπαίδευσης.",
+    "Browser-based inference and offline operation without the original dataset.":
+      "Υπολογισμός προβλέψεων στον φυλλομετρητή και λειτουργία χωρίς σύνδεση στο διαδίκτυο ή πρόσβαση στο αρχικό σύνολο δεδομένων.",
+    "Automated testing, reproducibility checks and validation of consistency between Python and JavaScript predictions.":
+      "Αυτοματοποιημένοι έλεγχοι, επαλήθευση αναπαραγωγιμότητας και έλεγχος της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.",
     "Cleaned records":
       "Εγγραφές μετά τον καθαρισμό",
     "#projects 96,128":
       "96.128",
-    "Best test-set ROC-AUC":
-      "Καλύτερη τιμή ROC-AUC στο σύνολο ελέγχου",
-    "#projects 0.963":
-      "0,963",
+    "Highest test-set ROC-AUC":
+      "Υψηλότερη τιμή ROC-AUC στο σύνολο ελέγχου",
+    "#projects 0.975":
+      "0,975",
     "Predictive models":
       "Μοντέλα πρόβλεψης",
     "Explore project":

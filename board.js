@@ -17,7 +17,7 @@
     network: { href: () => 'network.html', text: ['Open the IP & subnet calculator', 'Άνοιξε τον υπολογιστή IP και υποδικτύου'] },
     ai: {
       href: () => (document.documentElement.lang === 'el' ? '../projects/diabetes/el/' : 'projects/diabetes/'),
-      text: ['See the project: Diabetes Data Analysis', 'Δες το έργο: Ανάλυση δεδομένων διαβήτη'],
+      text: ['See the project: Diabetes Prediction & Data Analytics', 'Δες το έργο: Πρόβλεψη Διαβήτη και Ανάλυση Δεδομένων'],
     },
   };
   const run = demo.querySelector('.demo-run');
