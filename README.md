@@ -32,7 +32,7 @@ The professional background is based on the owner's LinkedIn profile. The site c
 | `cv-en.pdf`, `cv-el.pdf` | CV downloads. |
 | `fonts/` | Self-hosted DM Sans and Manrope fonts with their licences. |
 | `og-image.png`, `og-image-el.png`, `favicon.svg` | Link-preview images (1200×630) and browser icon. |
-| `images/` | Screenshots of the Diabetes Prediction & Data Analytics project for the homepage's Featured project section, in English and Greek (WebP, 1160×790). |
+| `images/` | Featured-project preview images composed of application panels, showing model evaluation metrics and ROC curves for all three predictive models. |
 | `sitemap.xml`, `robots.txt`, `CNAME`, `.nojekyll` | Search engine and GitHub Pages configuration. |
 | `tools/build-greek.mjs` | Generates the Greek pages. |
 | `tools/csp.mjs` | Computes each page's Content Security Policy; see [Security policies](#security-policies). |
@@ -180,6 +180,8 @@ GitHub Pages cannot send custom HTTP headers, so every page carries its security
 ```
 
 The referrer policy sends other sites only the site's origin (`https://tsakioan.com/`), never the page address, and sends nothing to plain-HTTP sites.
+
+The portfolio uses a `strict-origin-when-cross-origin` referrer policy, while the Diabetes Prediction & Data Analytics application uses the stricter `no-referrer` policy.
 
 The Content Security Policy of the portfolio pages is:
 
