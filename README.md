@@ -11,7 +11,7 @@ It is a static site served by GitHub Pages: plain HTML, CSS and JavaScript, with
 | Homepage | [`/`](https://tsakioan.com/) | [`/el/`](https://tsakioan.com/el/) | Background, experience, useful tools and contact details, with an interactive circuit board and CV downloads. |
 | IP & subnet calculator | [`/network.html`](https://tsakioan.com/network.html) | [`/el/network.html`](https://tsakioan.com/el/network.html) | Calculates network details and checks whether two addresses share a subnet, entirely in the browser. |
 | Printer test sheet | [`/print-test.html`](https://tsakioan.com/print-test.html) | [`/el/print-test.html`](https://tsakioan.com/el/print-test.html) | A printable page, with PDF versions, for a quick visual check of a printer. |
-| Diabetes Data Analysis | [`/projects/diabetes/`](https://tsakioan.com/projects/diabetes/) | [`/projects/diabetes/el/`](https://tsakioan.com/projects/diabetes/el/) | A data analysis and machine learning project, published from its own repository (see below). |
+| Diabetes Prediction & Data Analytics | [`/projects/diabetes/`](https://tsakioan.com/projects/diabetes/) | [`/projects/diabetes/el/`](https://tsakioan.com/projects/diabetes/el/) | A data analysis and machine learning project, published from its own repository (see below). |
 | Privacy policy | [`/privacy.html`](https://tsakioan.com/privacy.html) | [`/el/privacy.html`](https://tsakioan.com/el/privacy.html) | How the site handles personal information. |
 
 The professional background is based on the owner's LinkedIn profile. The site contains no fabricated projects, clients, testimonials or performance metrics.
@@ -28,11 +28,11 @@ The professional background is based on the owner's LinkedIn profile. The site c
 | `print-test.html`, `printer-test-*.pdf` | Printer test sheet and its PDF versions. |
 | `privacy.html`, `404.html` | Privacy policy and the page-not-found page. |
 | `el/` | Greek pages. All are generated except `el/privacy.html`; see [Greek pages](#greek-pages). |
-| `projects/diabetes/` | Published copy of the Diabetes Data Analysis project; see [Diabetes Data Analysis project](#diabetes-data-analysis-project). |
+| `projects/diabetes/` | Published copy of the Diabetes Prediction & Data Analytics project; see [Diabetes Prediction & Data Analytics project](#diabetes-prediction--data-analytics-project). |
 | `cv-en.pdf`, `cv-el.pdf` | CV downloads. |
 | `fonts/` | Self-hosted DM Sans and Manrope fonts with their licences. |
 | `og-image.png`, `og-image-el.png`, `favicon.svg` | Link-preview images (1200×630) and browser icon. |
-| `images/` | Screenshots of the Diabetes Data Analysis project for the homepage's Featured project section, in English and Greek (WebP, 1160×790). |
+| `images/` | Featured-project preview images composed of application panels, showing model evaluation metrics and ROC curves for all three predictive models. |
 | `sitemap.xml`, `robots.txt`, `CNAME`, `.nojekyll` | Search engine and GitHub Pages configuration. |
 | `tools/build-greek.mjs` | Generates the Greek pages. |
 | `tools/csp.mjs` | Computes each page's Content Security Policy; see [Security policies](#security-policies). |
@@ -86,7 +86,7 @@ Two GitHub Actions workflows run on every push and pull request:
 The browser tests serve the site from a local web server and drive Chromium (the security policy tests also drive Firefox and WebKit):
 
 - `tests/board-links.test.mjs` (English and Greek): each circuit board component shows only its own link (printer test sheet, calculator or Diabetes project), including after the simulations run. No other board link can be seen, focused or reached by screen readers, and each link's target file exists.
-- `tests/projects.test.mjs` (English and Greek): the Featured project section sits between Education and Contact and holds exactly one project, with the agreed text, metrics (96,128 cleaned records, 0.963 best test-set ROC-AUC, 2 models), technology tags and disclaimer. It also checks that the screenshot and its `alt` text match the page language and load at their declared size, that the buttons open the project page for that language and the source code on GitHub (in a new tab), the heading structure, and, at 1280, 1024, 768, 390 and 320px, whether the screenshot sits beside or above the summary and that nothing is clipped or overflows.
+- `tests/projects.test.mjs` (English and Greek): the Featured project section sits between Education and Contact and holds exactly one project, with the agreed text, metrics (96,128 cleaned records, 0.975 highest test-set ROC-AUC, 3 models), technology tags and disclaimer. It also checks that the screenshot and its `alt` text match the page language and load at their declared size, that the buttons open the project page for that language and the source code on GitHub (in a new tab), the heading structure, and, at 1280, 1024, 768, 390 and 320px, whether the screenshot sits beside or above the summary and that nothing is clipped or overflows.
 - `tests/technical-skills.test.mjs` (English and Greek): the Technical skills section sits between Experience and Useful tools and has two groups of four cards with the agreed skills under the agreed categories (PowerShell under professional experience; Python, JavaScript, Docker, VMware and Hyper-V under development and learning). It also checks the heading structure, that the icons are hidden from screen readers and that the cards hold no links or buttons, and, at 1280, 1024, 768, 390 and 320px, the number of cards per row and that no text is clipped or overflows.
 - `tests/education.test.mjs` (English and Greek): the Education and qualifications section sits between Useful tools and the Featured project section, with the agreed text for the university card, its eight modules, the three vocational qualifications (no EQF level on the IEK card) and the five professional-development entries. It also checks the heading structure, that the icons are hidden from screen readers, that the section holds no links or buttons, and, at 1280, 1024, 768, 390 and 320px, the number of card rows and that no text is clipped or overflows.
 - `tests/navigation.test.mjs` (English and Greek): the header holds the seven section links in page order and stays at the top of the screen; each link marks its section as current and leaves the heading visible below the header. Links that open straight at a section (for example `/#skills`) must land exactly below the header at 1440, 1280, 1024, 768, 390 and 320px, with an empty and a warm cache, and again with fonts, images, styles and scripts delayed as on a slow connection; Back and Forward return to the previous and next sections. At the same widths it checks that the menu button appears only at 1100px and below, that the menu opens and closes with the mouse and keyboard (Escape, choosing a link, clicking outside), its accessible name and `aria-expanded`, visible focus, that choosing a link moves focus to that section, and no horizontal overflow; on short screens and phones held sideways the open menu scrolls inside itself so every link can be reached. It also checks that switching language keeps the current section, that the hero and contact CV links open the PDF for the page language, that smooth scrolling starts only once the page has loaded, and that it is turned off when reduced motion is requested.
@@ -104,9 +104,9 @@ Without Playwright, the tests are skipped unless `REQUIRE_BROWSER=1` is set, in 
 
 GitHub Pages publishes the `main` branch with its own *pages build and deployment* workflow, which is managed by GitHub rather than this repository.
 
-## Diabetes Data Analysis project
+## Diabetes Prediction & Data Analytics project
 
-`projects/diabetes/` is the published web version of the Diabetes Data Analysis project. Its source, analysis code and tests live in [MrTsak/AI-Data-Analytics](https://github.com/MrTsak/AI-Data-Analytics), where the web version is the `web/` folder on the `master` branch. That repository is where the project is developed and tested, including its own Greek page; this folder is a copy, updated by hand.
+`projects/diabetes/` is the published web version of the Diabetes Prediction & Data Analytics project. Its source, analysis code and tests live in [MrTsak/AI-Data-Analytics](https://github.com/MrTsak/AI-Data-Analytics), where the web version is the `web/` folder on the `master` branch. That repository is where the project is developed and tested, including its own Greek page; this folder is a copy, updated by hand.
 
 The copy differs from `web/` in exactly two ways:
 
@@ -181,6 +181,8 @@ GitHub Pages cannot send custom HTTP headers, so every page carries its security
 
 The referrer policy sends other sites only the site's origin (`https://tsakioan.com/`), never the page address, and sends nothing to plain-HTTP sites.
 
+The portfolio uses a `strict-origin-when-cross-origin` referrer policy, while the Diabetes Prediction & Data Analytics application uses the stricter `no-referrer` policy.
+
 The Content Security Policy of the portfolio pages is:
 
 ```text
@@ -206,7 +208,7 @@ Any change to an inline `<script>` or `<style>` block, even a space, changes its
 
 Never edit a hash by hand. Do not add `style="…"` attributes, `on…=` handlers, `javascript:` links, `innerHTML` or other HTML-string writes, `eval` or `new Function`; the tests reject them and the browser would block them. A new HTML page needs the two meta tags after `<meta charset>` and an entry in `tools/csp.mjs`; the tests fail until it has both.
 
-The Diabetes pages are not written by `tools/csp.mjs`: change their policy in AI-Data-Analytics, then [sync the copy](#diabetes-data-analysis-project). Their `style-src` hash belongs to the runtime stylesheet of the vendored Observable Plot 0.6.16. If Plot is upgraded there, its tests report the new hash, and here `tests/csp-browser.test.mjs` fails if a runtime `<style>` on those pages does not match the policy.
+The Diabetes pages are not written by `tools/csp.mjs`: change their policy in AI-Data-Analytics, then [sync the copy](#diabetes-prediction--data-analytics-project). Their `style-src` hash belongs to the runtime stylesheet of the vendored Observable Plot 0.6.16. If Plot is upgraded there, its tests report the new hash, and here `tests/csp-browser.test.mjs` fails if a runtime `<style>` on those pages does not match the policy.
 
 ### What meta tags cannot do
 
@@ -267,7 +269,7 @@ The domain registration is billed by the registrar. GitHub Pages hosting for thi
 
 To the extent protected by applicable law, the original code, design, text, images and documents in this repository, including the CV and printer test sheet PDFs, may not be copied or reused without permission. The following are excluded and keep their own licences and copyright:
 
-- `projects/diabetes/` is the published web version of the Diabetes Data Analysis project, released under the MIT License. See [`projects/diabetes/LICENSE`](projects/diabetes/LICENSE), copied unchanged from [AI-Data-Analytics](https://github.com/MrTsak/AI-Data-Analytics/blob/master/LICENSE). The project is synced from that repository's `web/` folder, which does not contain the licence, so keep `projects/diabetes/LICENSE` when syncing.
+- `projects/diabetes/` is the published web version of the Diabetes Prediction & Data Analytics project, released under the MIT License. See [`projects/diabetes/LICENSE`](projects/diabetes/LICENSE), copied unchanged from [AI-Data-Analytics](https://github.com/MrTsak/AI-Data-Analytics/blob/master/LICENSE). The project is synced from that repository's `web/` folder, which does not contain the licence, so keep `projects/diabetes/LICENSE` when syncing.
 - DM Sans and Manrope fonts (`fonts/`, `projects/diabetes/vendor/fonts/`): SIL Open Font License 1.1; see the `*-OFL.txt` files beside them.
 - D3 7.9.0 and Observable Plot 0.6.16 (`projects/diabetes/vendor/`): ISC License; see `d3-LICENSE` and `plot-LICENSE` there.
 

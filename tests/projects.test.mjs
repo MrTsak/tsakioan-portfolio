@@ -35,39 +35,41 @@ const EXPECTED = {
     label: 'FEATURED PROJECT',
     heading: 'Putting knowledge into practice.',
     intro: 'Applying programming, data analysis and machine learning to an interactive software project.',
-    category: 'MACHINE LEARNING & DATA ANALYSIS',
-    title: 'Diabetes Data Analysis',
-    description: 'An end-to-end educational machine learning project, from data preparation and model training to an interactive, browser-based application. Originally developed as a desktop application for a Gatehouse Awards qualification and later rebuilt for the web.',
+    category: 'MACHINE LEARNING & DATA ANALYTICS',
+    title: 'Diabetes Prediction & Data Analytics',
+    description: 'An end-to-end educational machine learning project, covering data preparation, statistical analysis, model development and evaluation. Originally developed as a desktop application for a Gatehouse Awards qualification, it has since evolved into a bilingual interactive web application that can also run entirely offline.',
     features: [
-      'Data preprocessing and exploratory statistical analysis.',
-      'K-means clustering and comparison of Random Forest and Logistic Regression models.',
-      'Interactive data visualisations and model predictions calculated locally in the browser.',
-      'Automated testing and validation of consistency between Python and JavaScript model predictions.',
+      'Data preprocessing, exploratory statistical analysis and K-means clustering.',
+      'Development and evaluation of Logistic Regression, Random Forest and Generalised Additive models.',
+      'Interactive model comparison, sensitivity analysis and training-data coverage assessment.',
+      'Browser-based inference and offline operation without the original dataset.',
+      'Automated testing, reproducibility checks and validation of consistency between Python and JavaScript predictions.',
     ],
-    metrics: [['96,128', 'Cleaned records'], ['0.963', 'Best test-set ROC-AUC'], ['2', 'Predictive models']],
+    metrics: [['96,128', 'Cleaned records'], ['0.975', 'Highest test-set ROC-AUC'], ['3', 'Predictive models']],
     buttons: [['Explore project →', '/projects/diabetes/'], ['View source (opens in a new tab)', 'https://github.com/MrTsak/AI-Data-Analytics']],
     disclaimer: 'Educational project. Not intended for medical use or diagnosis.',
     image: 'images/diabetes-models-en.webp',
-    alt: 'The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.',
+    alt: 'Comparison of Logistic Regression, Random Forest and Generalised Additive Model performance, showing a table of evaluation metrics and ROC curves for all three models.',
   },
   el: {
     label: 'ΕΠΙΛΕΓΜΕΝΟ ΕΡΓΟ',
     heading: 'Από τη γνώση στην πράξη.',
     intro: 'Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.',
     category: 'ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ',
-    title: 'Ανάλυση δεδομένων διαβήτη',
-    description: 'Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία των δεδομένων και την εκπαίδευση των μοντέλων έως τη δημιουργία μιας διαδραστικής διαδικτυακής εφαρμογής. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και στη συνέχεια μεταφέρθηκε στο διαδίκτυο.',
+    title: 'Πρόβλεψη Διαβήτη και Ανάλυση Δεδομένων',
+    description: 'Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία και τη στατιστική ανάλυση των δεδομένων έως την ανάπτυξη και αξιολόγηση μοντέλων. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και εξελίχθηκε σε μια δίγλωσση διαδραστική διαδικτυακή εφαρμογή, με δυνατότητα λειτουργίας χωρίς σύνδεση στο διαδίκτυο.',
     features: [
-      'Προεπεξεργασία δεδομένων και διερευνητική στατιστική ανάλυση.',
-      'Ομαδοποίηση με τον αλγόριθμο K-means και σύγκριση των μοντέλων Random Forest και Logistic Regression.',
-      'Διαδραστικές απεικονίσεις δεδομένων και υπολογισμός των προβλέψεων των μοντέλων τοπικά στον φυλλομετρητή.',
-      'Αυτοματοποιημένοι έλεγχοι και επαλήθευση της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.',
+      'Προεπεξεργασία δεδομένων, διερευνητική στατιστική ανάλυση και ομαδοποίηση με τον αλγόριθμο K-means.',
+      'Ανάπτυξη και αξιολόγηση τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο.',
+      'Διαδραστική σύγκριση μοντέλων, ανάλυση ευαισθησίας και αξιολόγηση της κάλυψης των δεδομένων εκπαίδευσης.',
+      'Υπολογισμός προβλέψεων στον φυλλομετρητή και λειτουργία χωρίς σύνδεση στο διαδίκτυο ή πρόσβαση στο αρχικό σύνολο δεδομένων.',
+      'Αυτοματοποιημένοι έλεγχοι, επαλήθευση αναπαραγωγιμότητας και έλεγχος της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.',
     ],
-    metrics: [['96.128', 'Εγγραφές μετά τον καθαρισμό'], ['0,963', 'Καλύτερη τιμή ROC-AUC στο σύνολο ελέγχου'], ['2', 'Μοντέλα πρόβλεψης']],
+    metrics: [['96.128', 'Εγγραφές μετά τον καθαρισμό'], ['0,975', 'Υψηλότερη τιμή ROC-AUC στο σύνολο ελέγχου'], ['3', 'Μοντέλα πρόβλεψης']],
     buttons: [['Δες το έργο →', '/projects/diabetes/el/'], ['Προβολή πηγαίου κώδικα (ανοίγει σε νέα καρτέλα)', 'https://github.com/MrTsak/AI-Data-Analytics']],
     disclaimer: 'Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.',
     image: 'images/diabetes-models-el.webp',
-    alt: 'Σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC και πίνακες σύγχυσης για τα μοντέλα Random Forest και λογιστικής παλινδρόμησης.',
+    alt: 'Σύγκριση της απόδοσης τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο, με πίνακα μετρικών αξιολόγησης και καμπύλες ROC για τα τρία μοντέλα.',
   },
 };
 const TAGS = ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'JavaScript', 'D3.js', 'Observable Plot'];
@@ -111,7 +113,15 @@ const layout = (page) => page.evaluate(() => {
   }).length;
   const shot = section.querySelector('.project-shot').getBoundingClientRect();
   const info = section.querySelector('.project-summary').getBoundingClientRect();
-  return { sideBySide: info.left >= shot.right, clipped, spill, overflow: document.documentElement.scrollWidth > innerWidth };
+  // "ROC-AUC" is kept on one line and inside its own metric column.
+  const term = section.querySelector('.project-metrics dt .nowrap');
+  const column = term.closest('.project-metrics > div').getBoundingClientRect();
+  const lines = new Set([...term.getClientRects()].map((r) => Math.round(r.top))).size;
+  const termRect = term.getBoundingClientRect();
+  return {
+    sideBySide: info.left >= shot.right, clipped, spill, overflow: document.documentElement.scrollWidth > innerWidth,
+    term: term.textContent, termLines: lines, termInside: termRect.right <= column.right + 0.5 && termRect.left >= column.left - 0.5,
+  };
 });
 // The screenshot sits beside the summary on wide screens and above it from 1000px down.
 const SIDE_BY_SIDE = { 1280: true, 1024: true, 768: false, 390: false, 320: false };
@@ -150,6 +160,17 @@ for (const lang of ['en', 'el']) {
         assert.equal(l.overflow, false, `${width}px: no horizontal page overflow`);
         assert.equal(l.clipped, 0, `${width}px: no clipped text`);
         assert.equal(l.spill, 0, `${width}px: nothing outside the card`);
+      }
+      // Every width from 320 to 1440px: no overflow, and "ROC-AUC" never splits at its hyphen.
+      for (let width = 320; width <= 1440; width += 20) {
+        await page.setViewportSize({ width, height: 900 });
+        const l = await layout(page);
+        assert.equal(l.overflow, false, `${width}px: no horizontal page overflow`);
+        assert.equal(l.clipped, 0, `${width}px: no clipped text`);
+        assert.equal(l.spill, 0, `${width}px: nothing outside the card`);
+        assert.equal(l.term, 'ROC-AUC', 'the protected term is ROC-AUC');
+        assert.equal(l.termLines, 1, `${width}px: ROC-AUC stays on one line`);
+        assert.equal(l.termInside, true, `${width}px: ROC-AUC stays inside its metric column`);
       }
     } finally {
       await browser.close();

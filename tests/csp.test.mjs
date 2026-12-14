@@ -34,8 +34,12 @@ for (const file of ALL) {
 
   test(`${file}: CSP and referrer meta tags come right after <meta charset>, before anything that runs or loads`, () => {
     assert.equal((html.match(new RegExp(META.source, 'g')) || []).length, 1, 'exactly one CSP meta tag');
-    const referrer = /<meta name="referrer" content="strict-origin-when-cross-origin"( \/)?>/g;
-    assert.equal((html.match(referrer) || []).length, 1, 'exactly one referrer meta tag');
+    // The Diabetes pages carry the stricter referrer policy maintained in AI-Data-Analytics: they
+    // send no referrer at all. The portfolio pages send other sites only the site's origin.
+    const value = DIABETES.includes(file) ? 'no-referrer' : 'strict-origin-when-cross-origin';
+    const referrer = new RegExp(`<meta name="referrer" content="${value}"( \\/)?>`, 'g');
+    assert.equal((html.match(referrer) || []).length, 1, `exactly one referrer meta tag (${value})`);
+    assert.equal((html.match(/<meta name="referrer"/g) || []).length, 1, 'no other referrer meta tag');
     const head = html.slice(0, html.indexOf('</head>'));
     const charset = head.search(/<meta charset="utf-8"/);
     const csp = head.search(META);

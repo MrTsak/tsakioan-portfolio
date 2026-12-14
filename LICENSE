@@ -12,7 +12,7 @@ Excluded material
 The following material is not covered by this notice. It keeps its own licence and copyright:
 
 - projects/diabetes/
-  The web version of the Diabetes Data Analysis project, under the MIT License.
+  The web version of the Diabetes Prediction & Data Analytics project, under the MIT License.
   See projects/diabetes/LICENSE.
   Inside it:
   - vendor/d3.min.js: D3 7.9.0, Copyright 2010-2023 Mike Bostock, ISC License.
@@ -27,7 +27,7 @@ The following material is not covered by this notice. It keeps its own licence a
   Project Authors), SIL Open Font License 1.1. See fonts/DMSans-OFL.txt and fonts/Manrope-OFL.txt.
 
 - Third-party data
-  The Diabetes Data Analysis project's results and models are derived from the
+  The results and models of the Diabetes Prediction & Data Analytics project are derived from the
   "Diabetes prediction dataset" by Mohammed Mustafa (iammustafatz), published on Kaggle with the
   licence "Data files © Original Authors". The dataset is not included in this repository, and no
   ownership of it is claimed.
