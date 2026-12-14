@@ -171,7 +171,7 @@
       "Μηχανική Μάθηση",
     "Supervised and Unsupervised Learning":
       "Επιβλεπόμενη και Μη Επιβλεπόμενη Μάθηση",
-    "Computer Software Engineering":
+    "Computer Software Technician":
       "Τεχνικός Λογισμικού Η/Υ",
     "IEK Omiros":
       "ΙΕΚ Όμηρος",
@@ -179,8 +179,8 @@
       "Οκτώβριος 2024 – Ιούνιος 2025",
     "Final grade: 10/10":
       "Τελικός βαθμός: 10/10",
-    "Vocational Training Completion Certificate (VEK) — March 2026":
-      "Βεβαίωση Επαγγελματικής Κατάρτισης (ΒΕΚ) — Μάρτιος 2026",
+    "Exempted from mandatory practical training based on relevant professional experience. Vocational Training Certificate (VEK) issued in April 2026.":
+      "Απαλλαγή από την υποχρεωτική πρακτική άσκηση λόγω συναφούς επαγγελματικής εμπειρίας. Έκδοση Βεβαίωσης Επαγγελματικής Κατάρτισης (ΒΕΚ) τον Απρίλιο του 2026.",
     "Post-secondary Apprenticeship Programme":
       "Μεταλυκειακό Έτος – Τάξη Μαθητείας",
     "Computer and Network Technician":
@@ -217,8 +217,10 @@
       "ΙΕΚ Όμηρος / Gatehouse Awards",
     "AI Data Analyst Seminar":
       "Σεμινάριο ανάλυσης δεδομένων με Τεχνητή Νοημοσύνη (AI Data Analyst)",
-    "Artificial Intelligence Seminar":
-      "Σεμινάριο Τεχνητής Νοημοσύνης",
+    "AI Ethics Conference":
+      "Ημερίδα για την Ηθική στην Τεχνητή Νοημοσύνη",
+    "January 2025":
+      "Ιανουάριος 2025",
     // Featured project (supplied wording; technology and model names stay in English)
     "FEATURED PROJECT":
       "ΕΠΙΛΕΓΜΕΝΟ ΕΡΓΟ",

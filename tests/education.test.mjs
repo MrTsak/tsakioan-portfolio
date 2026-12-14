@@ -45,7 +45,7 @@ const EXPECTED = {
       modules: ['Advanced Programming', 'Object-Oriented Programming', 'Data Structures and Algorithms', 'Database Development', 'Computer Networks and Security', 'Web Application Programming', 'Machine Learning', 'Supervised and Unsupervised Learning'],
     },
     cards: [
-      ['Computer Software Engineering', 'IEK Omiros', 'October 2024 – June 2025', 'Final grade: 10/10', 'Vocational Training Completion Certificate (VEK) — March 2026'],
+      ['Computer Software Technician', 'IEK Omiros', 'October 2024 – June 2025', 'Final grade: 10/10', 'Exempted from mandatory practical training based on relevant professional experience. Vocational Training Certificate (VEK) issued in April 2026.'],
       ['Post-secondary Apprenticeship Programme', 'Computer and Network Technician', 'Completed August 2023', 'EOPPEP certification — 2025', 'EQF Level 5'],
       ['Vocational Upper Secondary School Specialisation Diploma', 'Computer and Network Technician', '7th EPAL of Larissa', 'June 2022', 'Final grade: 19/20 — Excellent', 'EQF Level 4'],
     ],
@@ -55,7 +55,7 @@ const EXPECTED = {
       ['Lexmark', 'Official Technical Service Training', 'Ongoing manufacturer training in printer diagnostics, maintenance and repair.'],
       ['Programming Hub', 'Artificial Intelligence Course Completion Certificate', 'August 2026'],
       ['IEK Omiros / Gatehouse Awards', 'AI Data Analyst Seminar', '2025'],
-      ['Aegean College', 'Artificial Intelligence Seminar', '2025'],
+      ['Aegean College', 'AI Ethics Conference', 'January 2025'],
     ],
   },
   el: {
@@ -72,7 +72,7 @@ const EXPECTED = {
       modules: ['Προχωρημένος Προγραμματισμός', 'Αντικειμενοστραφής Προγραμματισμός', 'Δομές Δεδομένων και Αλγόριθμοι', 'Ανάπτυξη Βάσεων Δεδομένων', 'Δίκτυα Υπολογιστών και Ασφάλεια', 'Προγραμματισμός Διαδικτυακών Εφαρμογών', 'Μηχανική Μάθηση', 'Επιβλεπόμενη και Μη Επιβλεπόμενη Μάθηση'],
     },
     cards: [
-      ['Τεχνικός Λογισμικού Η/Υ', 'ΙΕΚ Όμηρος', 'Οκτώβριος 2024 – Ιούνιος 2025', 'Τελικός βαθμός: 10/10', 'Βεβαίωση Επαγγελματικής Κατάρτισης (ΒΕΚ) — Μάρτιος 2026'],
+      ['Τεχνικός Λογισμικού Η/Υ', 'ΙΕΚ Όμηρος', 'Οκτώβριος 2024 – Ιούνιος 2025', 'Τελικός βαθμός: 10/10', 'Απαλλαγή από την υποχρεωτική πρακτική άσκηση λόγω συναφούς επαγγελματικής εμπειρίας. Έκδοση Βεβαίωσης Επαγγελματικής Κατάρτισης (ΒΕΚ) τον Απρίλιο του 2026.'],
       ['Μεταλυκειακό Έτος – Τάξη Μαθητείας', 'Τεχνικός Η/Υ και Δικτύων Η/Υ', 'Ολοκλήρωση: Αύγουστος 2023', 'Πιστοποίηση ΕΟΠΠΕΠ — 2025', 'Επίπεδο 5 του Ευρωπαϊκού Πλαισίου Προσόντων'],
       ['Πτυχίο Επαγγελματικού Λυκείου', 'Τεχνικός Η/Υ και Δικτύων Η/Υ', '7ο Ημερήσιο ΕΠΑΛ Λάρισας', 'Ιούνιος 2022', 'Βαθμός πτυχίου: 19/20 — Άριστα', 'Επίπεδο 4 του Ευρωπαϊκού Πλαισίου Προσόντων'],
     ],
@@ -82,7 +82,7 @@ const EXPECTED = {
       ['Lexmark', 'Επίσημη τεχνική εκπαίδευση', 'Συνεχής επιμόρφωση από τη Lexmark στη διάγνωση βλαβών, τη συντήρηση και την επισκευή εκτυπωτών.'],
       ['Programming Hub', 'Πιστοποιητικό ολοκλήρωσης προγράμματος εκπαίδευσης στην Τεχνητή Νοημοσύνη', 'Αύγουστος 2026'],
       ['ΙΕΚ Όμηρος / Gatehouse Awards', 'Σεμινάριο ανάλυσης δεδομένων με Τεχνητή Νοημοσύνη (AI Data Analyst)', '2025'],
-      ['Aegean College', 'Σεμινάριο Τεχνητής Νοημοσύνης', '2025'],
+      ['Aegean College', 'Ημερίδα για την Ηθική στην Τεχνητή Νοημοσύνη', 'Ιανουάριος 2025'],
     ],
   },
 };
