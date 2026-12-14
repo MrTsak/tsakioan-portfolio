@@ -49,7 +49,7 @@ const EXPECTED = {
     buttons: [['Explore project →', '/projects/diabetes/'], ['View source (opens in a new tab)', 'https://github.com/MrTsak/AI-Data-Analytics']],
     disclaimer: 'Educational project. Not intended for medical use or diagnosis.',
     image: 'images/diabetes-models-en.webp',
-    alt: 'The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.',
+    alt: 'Comparison of Logistic Regression, Random Forest and Generalised Additive Model performance, showing a table of evaluation metrics and ROC curves for all three models.',
   },
   el: {
     label: 'ΕΠΙΛΕΓΜΕΝΟ ΕΡΓΟ',
@@ -69,7 +69,7 @@ const EXPECTED = {
     buttons: [['Δες το έργο →', '/projects/diabetes/el/'], ['Προβολή πηγαίου κώδικα (ανοίγει σε νέα καρτέλα)', 'https://github.com/MrTsak/AI-Data-Analytics']],
     disclaimer: 'Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.',
     image: 'images/diabetes-models-el.webp',
-    alt: 'Σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC και πίνακες σύγχυσης για τα μοντέλα Random Forest και λογιστικής παλινδρόμησης.',
+    alt: 'Σύγκριση της απόδοσης τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο, με πίνακα μετρικών αξιολόγησης και καμπύλες ROC για τα τρία μοντέλα.',
   },
 };
 const TAGS = ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'JavaScript', 'D3.js', 'Observable Plot'];
@@ -113,7 +113,15 @@ const layout = (page) => page.evaluate(() => {
   }).length;
   const shot = section.querySelector('.project-shot').getBoundingClientRect();
   const info = section.querySelector('.project-summary').getBoundingClientRect();
-  return { sideBySide: info.left >= shot.right, clipped, spill, overflow: document.documentElement.scrollWidth > innerWidth };
+  // "ROC-AUC" is kept on one line and inside its own metric column.
+  const term = section.querySelector('.project-metrics dt .nowrap');
+  const column = term.closest('.project-metrics > div').getBoundingClientRect();
+  const lines = new Set([...term.getClientRects()].map((r) => Math.round(r.top))).size;
+  const termRect = term.getBoundingClientRect();
+  return {
+    sideBySide: info.left >= shot.right, clipped, spill, overflow: document.documentElement.scrollWidth > innerWidth,
+    term: term.textContent, termLines: lines, termInside: termRect.right <= column.right + 0.5 && termRect.left >= column.left - 0.5,
+  };
 });
 // The screenshot sits beside the summary on wide screens and above it from 1000px down.
 const SIDE_BY_SIDE = { 1280: true, 1024: true, 768: false, 390: false, 320: false };
@@ -152,6 +160,17 @@ for (const lang of ['en', 'el']) {
         assert.equal(l.overflow, false, `${width}px: no horizontal page overflow`);
         assert.equal(l.clipped, 0, `${width}px: no clipped text`);
         assert.equal(l.spill, 0, `${width}px: nothing outside the card`);
+      }
+      // Every width from 320 to 1440px: no overflow, and "ROC-AUC" never splits at its hyphen.
+      for (let width = 320; width <= 1440; width += 20) {
+        await page.setViewportSize({ width, height: 900 });
+        const l = await layout(page);
+        assert.equal(l.overflow, false, `${width}px: no horizontal page overflow`);
+        assert.equal(l.clipped, 0, `${width}px: no clipped text`);
+        assert.equal(l.spill, 0, `${width}px: nothing outside the card`);
+        assert.equal(l.term, 'ROC-AUC', 'the protected term is ROC-AUC');
+        assert.equal(l.termLines, 1, `${width}px: ROC-AUC stays on one line`);
+        assert.equal(l.termInside, true, `${width}px: ROC-AUC stays inside its metric column`);
       }
     } finally {
       await browser.close();

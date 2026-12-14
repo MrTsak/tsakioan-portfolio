@@ -226,8 +226,8 @@
       "Από τη γνώση στην πράξη.",
     "Applying programming, data analysis and machine learning to an interactive software project.":
       "Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.",
-    "The project’s model comparison: a table of evaluation metrics, ROC curves for the Random Forest and Logistic Regression models, and their confusion matrices.":
-      "Σύγκριση των μοντέλων στην εφαρμογή: πίνακας δεικτών αξιολόγησης, καμπύλες ROC και πίνακες σύγχυσης για τα μοντέλα Random Forest και λογιστικής παλινδρόμησης.",
+    "Comparison of Logistic Regression, Random Forest and Generalised Additive Model performance, showing a table of evaluation metrics and ROC curves for all three models.":
+      "Σύγκριση της απόδοσης τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο, με πίνακα μετρικών αξιολόγησης και καμπύλες ROC για τα τρία μοντέλα.",
     "MACHINE LEARNING & DATA ANALYTICS":
       "ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ",
     "Diabetes Prediction & Data Analytics":

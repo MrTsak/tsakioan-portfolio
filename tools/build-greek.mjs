@@ -250,7 +250,33 @@ function translateHomepage(part) {
     .join("");
 }
 
+// A term that must not break across lines (for example "ROC-AUC", which browsers may split after
+// its hyphen) is wrapped in <span class="nowrap">. Its element is translated as a whole, with the
+// plain-text key, and the same term is wrapped again in the Greek text, wherever it appears there.
+// Only <dt> elements with one such span are supported; anything else fails the build.
+function protectNowrap(part, sectionId, kept) {
+  if (/class="nowrap"/.test(part.replace(/<dt>[^<]*<span class="nowrap">[^<]+<\/span>[^<]*<\/dt>/g, "")))
+    fail('<span class="nowrap"> is only supported once inside a <dt> with no other markup');
+  return part.replace(/<dt>([^<]*)<span class="nowrap">([^<]+)<\/span>([^<]*)<\/dt>/g, (whole, before, term, after) => {
+    const text = normalize(decode(before + term + after));
+    const scoped = sectionId ? greek[`#${sectionId} ${text}`] : undefined;
+    const greekText = scoped !== undefined ? scoped : greek[text];
+    if (greekText === undefined) fail(`translations.js has no entry for: ${text}`);
+    const word = decode(term);
+    const at = greekText.indexOf(word);
+    if (at < 0 || greekText.indexOf(word, at + 1) >= 0)
+      fail(`the Greek text for "${text}" must contain "${word}" exactly once`);
+    const html =
+      `<dt>${encodeText(greekText.slice(0, at))}<span class="nowrap">${encodeText(word)}</span>` +
+      `${encodeText(greekText.slice(at + word.length))}</dt>`;
+    kept.push(html);
+    return `\u0000${kept.length - 1}\u0000`;
+  });
+}
+
 function translateText(part, sectionId) {
+  const kept = [];
+  part = protectNowrap(part, sectionId, kept);
   part = part.replace(/>([^<]+)</g, (whole, text) => {
     const scoped = sectionId ? greek[`#${sectionId} ${normalize(decode(text))}`] : undefined;
     const greekText = scoped !== undefined ? scoped : lookup(text);
@@ -262,6 +288,7 @@ function translateText(part, sectionId) {
     if (/[A-Za-z]{2}/.test(decode(text))) untranslated.add(normalize(decode(text)));
     return whole;
   });
+  part = part.replace(/\u0000(\d+)\u0000/g, (whole, i) => kept[i]);
   return translateLabels(part);
 }
 

@@ -1139,6 +1139,10 @@ h3 {
   line-height: 1.45;
   overflow-wrap: break-word;
 }
+/* Keeps a term such as "ROC-AUC" on one line; browsers may otherwise break it after the hyphen. */
+.project-metrics dt .nowrap {
+  white-space: nowrap;
+}
 .project-disclaimer {
   grid-column: 1 / -1;
   margin: 0;
