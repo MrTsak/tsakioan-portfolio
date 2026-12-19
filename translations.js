@@ -232,34 +232,36 @@
       "ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ",
     "Diabetes Prediction & Data Analytics":
       "Πρόβλεψη Διαβήτη και Ανάλυση Δεδομένων",
-    "An end-to-end educational machine learning project, covering data preparation, statistical analysis, model development and evaluation. Originally developed as a desktop application for a Gatehouse Awards qualification, it has since evolved into a bilingual interactive web application that can also run entirely offline.":
-      "Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία και τη στατιστική ανάλυση των δεδομένων έως την ανάπτυξη και αξιολόγηση μοντέλων. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και εξελίχθηκε σε μια δίγλωσση διαδραστική διαδικτυακή εφαρμογή, με δυνατότητα λειτουργίας χωρίς σύνδεση στο διαδίκτυο.",
+    "An end-to-end educational machine learning project covering data preparation, statistical analysis, model development and evaluation. Originally developed in 2025 as a desktop application for a Gatehouse Awards qualification, it was rebuilt in 2026 as a bilingual, interactive web application that can also run entirely offline.":
+      "Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία και τη στατιστική ανάλυση των δεδομένων έως την ανάπτυξη και αξιολόγηση μοντέλων. Αναπτύχθηκε αρχικά το 2025 ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και επανασχεδιάστηκε το 2026 ως δίγλωσση διαδραστική διαδικτυακή εφαρμογή, με δυνατότητα λειτουργίας εξ ολοκλήρου χωρίς σύνδεση στο διαδίκτυο.",
     "Data preprocessing, exploratory statistical analysis and K-means clustering.":
       "Προεπεξεργασία δεδομένων, διερευνητική στατιστική ανάλυση και ομαδοποίηση με τον αλγόριθμο K-means.",
-    "Development and evaluation of Logistic Regression, Random Forest and Generalised Additive models.":
-      "Ανάπτυξη και αξιολόγηση τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο.",
-    "Interactive model comparison, sensitivity analysis and training-data coverage assessment.":
-      "Διαδραστική σύγκριση μοντέλων, ανάλυση ευαισθησίας και αξιολόγηση της κάλυψης των δεδομένων εκπαίδευσης.",
+    "Development and evaluation of Logistic Regression, Random Forest and a monotone Generalised Additive Model.":
+      "Ανάπτυξη και αξιολόγηση τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Μονότονο Γενικευμένο Προσθετικό Μοντέλο.",
+    "Interactive model comparison, calibration analysis, sensitivity analysis and training-data coverage assessment.":
+      "Διαδραστική σύγκριση μοντέλων, ανάλυση βαθμονόμησης, ανάλυση ευαισθησίας και αξιολόγηση της κάλυψης των δεδομένων εκπαίδευσης.",
     "Browser-based inference and offline operation without the original dataset.":
       "Υπολογισμός προβλέψεων στον φυλλομετρητή και λειτουργία χωρίς σύνδεση στο διαδίκτυο ή πρόσβαση στο αρχικό σύνολο δεδομένων.",
     "Automated testing, reproducibility checks and validation of consistency between Python and JavaScript predictions.":
       "Αυτοματοποιημένοι έλεγχοι, επαλήθευση αναπαραγωγιμότητας και έλεγχος της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.",
-    "Cleaned records":
-      "Εγγραφές μετά τον καθαρισμό",
+    "Records after preprocessing":
+      "Εγγραφές μετά την προεπεξεργασία",
     "#projects 96,128":
       "96.128",
     "Highest test-set ROC-AUC":
       "Υψηλότερη τιμή ROC-AUC στο σύνολο ελέγχου",
-    "#projects 0.975":
-      "0,975",
+    "#projects 0.9753":
+      "0,9753",
     "Predictive models":
       "Μοντέλα πρόβλεψης",
     "Explore project":
       "Δες το έργο",
     "View source":
       "Προβολή πηγαίου κώδικα",
-    "Educational project. Not intended for medical use or diagnosis.":
-      "Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.",
+    "View release V1.0.0":
+      "Προβολή έκδοσης V1.0.0",
+    "Educational project. Not clinically validated or intended for medical diagnosis.":
+      "Εκπαιδευτικό έργο. Δεν έχει επικυρωθεί κλινικά και δεν προορίζεται για ιατρική διάγνωση.",
     "FROM MY EVERYDAY WORK": "ΑΠΟ ΤΗΝ ΚΑΘΗΜΕΡΙΝΗ ΜΟΥ ΔΟΥΛΕΙΑ",
     "Useful tools": "Χρήσιμα εργαλεία",
     "Free to use in your browser, on any computer.": "Δωρεάν, στον browser σου, από οποιονδήποτε υπολογιστή.",

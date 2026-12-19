@@ -1080,6 +1080,20 @@ h3 {
   flex-wrap: wrap;
   gap: 12px;
 }
+/* Secondary text link below the project buttons, e.g. the formal release. */
+.project-release {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.project-release a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-release a:hover {
+  color: var(--accent);
+}
 .project-details {
   grid-column: 1 / -1;
   display: grid;
