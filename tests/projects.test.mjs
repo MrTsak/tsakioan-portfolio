@@ -30,6 +30,7 @@ function serve() {
   return new Promise((resolve) => server.listen(0, () => resolve(server)));
 }
 
+const RELEASE = 'https://github.com/MrTsak/AI-Data-Analytics/releases/tag/V1.0.0';
 const EXPECTED = {
   en: {
     label: 'FEATURED PROJECT',
@@ -37,17 +38,18 @@ const EXPECTED = {
     intro: 'Applying programming, data analysis and machine learning to an interactive software project.',
     category: 'MACHINE LEARNING & DATA ANALYTICS',
     title: 'Diabetes Prediction & Data Analytics',
-    description: 'An end-to-end educational machine learning project, covering data preparation, statistical analysis, model development and evaluation. Originally developed as a desktop application for a Gatehouse Awards qualification, it has since evolved into a bilingual interactive web application that can also run entirely offline.',
+    description: 'An end-to-end educational machine learning project covering data preparation, statistical analysis, model development and evaluation. Originally developed in 2025 as a desktop application for a Gatehouse Awards qualification, it was rebuilt in 2026 as a bilingual, interactive web application that can also run entirely offline.',
     features: [
       'Data preprocessing, exploratory statistical analysis and K-means clustering.',
-      'Development and evaluation of Logistic Regression, Random Forest and Generalised Additive models.',
-      'Interactive model comparison, sensitivity analysis and training-data coverage assessment.',
+      'Development and evaluation of Logistic Regression, Random Forest and a monotone Generalised Additive Model.',
+      'Interactive model comparison, calibration analysis, sensitivity analysis and training-data coverage assessment.',
       'Browser-based inference and offline operation without the original dataset.',
       'Automated testing, reproducibility checks and validation of consistency between Python and JavaScript predictions.',
     ],
-    metrics: [['96,128', 'Cleaned records'], ['0.975', 'Highest test-set ROC-AUC'], ['3', 'Predictive models']],
+    metrics: [['96,128', 'Records after preprocessing'], ['0.9753', 'Highest test-set ROC-AUC'], ['3', 'Predictive models']],
     buttons: [['Explore project →', '/projects/diabetes/'], ['View source (opens in a new tab)', 'https://github.com/MrTsak/AI-Data-Analytics']],
-    disclaimer: 'Educational project. Not intended for medical use or diagnosis.',
+    release: ['View release V1.0.0 (opens in a new tab)', RELEASE],
+    disclaimer: 'Educational project. Not clinically validated or intended for medical diagnosis.',
     image: 'images/diabetes-models-en.webp',
     alt: 'Comparison of Logistic Regression, Random Forest and Generalised Additive Model performance, showing a table of evaluation metrics and ROC curves for all three models.',
   },
@@ -57,17 +59,18 @@ const EXPECTED = {
     intro: 'Εφαρμογή του προγραμματισμού, της ανάλυσης δεδομένων και της μηχανικής μάθησης σε μια διαδραστική εφαρμογή.',
     category: 'ΜΗΧΑΝΙΚΗ ΜΑΘΗΣΗ ΚΑΙ ΑΝΑΛΥΣΗ ΔΕΔΟΜΕΝΩΝ',
     title: 'Πρόβλεψη Διαβήτη και Ανάλυση Δεδομένων',
-    description: 'Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία και τη στατιστική ανάλυση των δεδομένων έως την ανάπτυξη και αξιολόγηση μοντέλων. Αναπτύχθηκε αρχικά ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και εξελίχθηκε σε μια δίγλωσση διαδραστική διαδικτυακή εφαρμογή, με δυνατότητα λειτουργίας χωρίς σύνδεση στο διαδίκτυο.',
+    description: 'Εκπαιδευτικό έργο μηχανικής μάθησης που καλύπτει όλα τα στάδια, από την προετοιμασία και τη στατιστική ανάλυση των δεδομένων έως την ανάπτυξη και αξιολόγηση μοντέλων. Αναπτύχθηκε αρχικά το 2025 ως εφαρμογή υπολογιστή στο πλαίσιο προγράμματος πιστοποίησης της Gatehouse Awards και επανασχεδιάστηκε το 2026 ως δίγλωσση διαδραστική διαδικτυακή εφαρμογή, με δυνατότητα λειτουργίας εξ ολοκλήρου χωρίς σύνδεση στο διαδίκτυο.',
     features: [
       'Προεπεξεργασία δεδομένων, διερευνητική στατιστική ανάλυση και ομαδοποίηση με τον αλγόριθμο K-means.',
-      'Ανάπτυξη και αξιολόγηση τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο.',
-      'Διαδραστική σύγκριση μοντέλων, ανάλυση ευαισθησίας και αξιολόγηση της κάλυψης των δεδομένων εκπαίδευσης.',
+      'Ανάπτυξη και αξιολόγηση τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Μονότονο Γενικευμένο Προσθετικό Μοντέλο.',
+      'Διαδραστική σύγκριση μοντέλων, ανάλυση βαθμονόμησης, ανάλυση ευαισθησίας και αξιολόγηση της κάλυψης των δεδομένων εκπαίδευσης.',
       'Υπολογισμός προβλέψεων στον φυλλομετρητή και λειτουργία χωρίς σύνδεση στο διαδίκτυο ή πρόσβαση στο αρχικό σύνολο δεδομένων.',
       'Αυτοματοποιημένοι έλεγχοι, επαλήθευση αναπαραγωγιμότητας και έλεγχος της συμφωνίας των προβλέψεων μεταξύ Python και JavaScript.',
     ],
-    metrics: [['96.128', 'Εγγραφές μετά τον καθαρισμό'], ['0,975', 'Υψηλότερη τιμή ROC-AUC στο σύνολο ελέγχου'], ['3', 'Μοντέλα πρόβλεψης']],
+    metrics: [['96.128', 'Εγγραφές μετά την προεπεξεργασία'], ['0,9753', 'Υψηλότερη τιμή ROC-AUC στο σύνολο ελέγχου'], ['3', 'Μοντέλα πρόβλεψης']],
     buttons: [['Δες το έργο →', '/projects/diabetes/el/'], ['Προβολή πηγαίου κώδικα (ανοίγει σε νέα καρτέλα)', 'https://github.com/MrTsak/AI-Data-Analytics']],
-    disclaimer: 'Εκπαιδευτικό έργο. Δεν προορίζεται για ιατρική χρήση ή διάγνωση.',
+    release: ['Προβολή έκδοσης V1.0.0 (ανοίγει σε νέα καρτέλα)', RELEASE],
+    disclaimer: 'Εκπαιδευτικό έργο. Δεν έχει επικυρωθεί κλινικά και δεν προορίζεται για ιατρική διάγνωση.',
     image: 'images/diabetes-models-el.webp',
     alt: 'Σύγκριση της απόδοσης τριών μοντέλων: Λογιστική Παλινδρόμηση, Random Forest και Γενικευμένο Προσθετικό Μοντέλο, με πίνακα μετρικών αξιολόγησης και καμπύλες ROC για τα τρία μοντέλα.',
   },
@@ -94,6 +97,8 @@ const read = (page) => page.evaluate(() => {
     tags: texts(section, '.project-tags li'),
     buttons: [...section.querySelectorAll('a')].map((a) => [n(a.textContent), a.href.startsWith(location.origin) ? new URL(a.href).pathname : a.href, a.target, a.rel]),
     disclaimer: n(section.querySelector('.project-disclaimer').textContent),
+    buttonClasses: [...section.querySelectorAll('a')].map((a) => a.className),
+    releaseInActions: !!section.querySelector('.project-actions a[href*="/releases/"]'),
     image: img.getAttribute('src').replace(/^\.\.\//, ''),
     alt: img.alt,
     imageSize: [img.naturalWidth, img.naturalHeight, img.getAttribute('width'), img.getAttribute('height')],
@@ -149,7 +154,11 @@ for (const lang of ['en', 'el']) {
       assert.deepEqual(got.buttons, [
         [...want.buttons[0], '', ''],
         [...want.buttons[1], '_blank', 'noopener noreferrer'],
-      ], 'live project and source code buttons');
+        [...want.release, '_blank', 'noopener noreferrer'],
+      ], 'live project and source code buttons, then the release link');
+      // The release link is a secondary text link below the buttons, not a third button.
+      assert.deepEqual(got.buttonClasses, ['button', 'button button-light', ''], 'two buttons and one plain link');
+      assert.equal(got.releaseInActions, false, 'release link sits outside the button row');
       assert.deepEqual(got.imageSize, [1160, 790, '1160', '790'], 'screenshot loads at its declared size');
       assert.equal(got.deferred, false, 'screenshot is neither lazy-loaded nor decoded asynchronously');
       assert.deepEqual(got.headings, ['H2', 'H3'], 'h2 section heading > h3 project title');
